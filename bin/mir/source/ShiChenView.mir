@@ -119,7 +119,7 @@ class ShiChenView extends WatchUi.WatchFace {
     const CHINESE_DIGITS;
     [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 14; @position = 18; @symbol_constdef = [ROW_GAP_PERCENT,14,18,33]; ]
     private
-    const ROW_GAP_PERCENT = -1.5;
+    const ROW_GAP_PERCENT = 0;
     [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 15; @position = 18; @symbol_constdef = [EXTRA_CLOCK_GAP,15,18,33]; ]
     private
     const EXTRA_CLOCK_GAP = 0;
@@ -575,7 +575,7 @@ _Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_5
         symbol [ getHeight %tmp.156 61 25 34 ];
         %tmp.156 = getv function %tmp.155 :getHeight;
         %tmp.157 = invoke %tmp.155 %tmp.156();
-        %tmp.158 = 20;
+        %tmp.158 = 15;
         %tmp.159 = div %tmp.157 %tmp.158;
         lputv %gap.19 %tmp.159;
         symbol [ gap %gap.19 61 16 19 ];

@@ -11,7 +11,7 @@ class ShiChenView extends WatchUi.WatchFace {
     private const BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
     private const QUARTERS = ["初刻", "壹刻", "贰刻", "叁刻"];
     private const CHINESE_DIGITS = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
-    private const ROW_GAP_PERCENT = -1.5; // Extra space between rows, as a percentage of screen height.
+    private const ROW_GAP_PERCENT = 0; // Extra space between rows, as a percentage of screen height.
     private const EXTRA_CLOCK_GAP = 0;
     private const DEFAULT_LETTER_COLOR = 0xF5F2E8;
     private var timeFont as FontResource?;
@@ -58,7 +58,7 @@ class ShiChenView extends WatchUi.WatchFace {
             var dateText = chineseNumber(date.month as Number) + "月" + chineseNumber(date.day) + "日";
             var timeText = chineseNumber(clockTime.hour) + "点" + chineseNumber(clockTime.min) + "时";
             var smallFont = dateTimeFont as FontResource;
-            var gap = dc.getHeight() / 20;
+            var gap = dc.getHeight() / 15;
             dc.drawText(centerX, hourY - gap - dc.getFontHeight(smallFont), smallFont, dateText, Graphics.TEXT_JUSTIFY_CENTER);
             dc.drawText(centerX, quarterY + rowHeight + gap + EXTRA_CLOCK_GAP, smallFont, timeText, Graphics.TEXT_JUSTIFY_CENTER);
         }
