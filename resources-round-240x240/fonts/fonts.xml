@@ -1,3 +1,4 @@
 <resources>
     <font id="ShiChenTime" filename="shichen-time.fnt" antialias="true" />
+    <font id="ShiChenDateTime" filename="shichen-date-time.fnt" antialias="true" />
 </resources>

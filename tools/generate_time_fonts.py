@@ -9,9 +9,10 @@ from PIL import Image, ImageDraw, ImageFont
 PROJECT = Path(__file__).resolve().parents[1]
 SOURCE_FONT = PROJECT / "resources" / "fonts" / "HanyiSentySuciTablet.ttf"
 CHARACTERS = sorted(set("子丑寅卯辰巳午未申酉戌亥初正刻壹贰叁"))
+DATE_TIME_CHARACTERS = sorted(set("零一二三四五六七八九十月日点时"))
 SCREEN_SIZES = (240, 360, 416)
 DEFAULT_SCREEN_SIZE = 360
-CELL_FRACTION = 0.3
+CELL_FRACTION = 0.24
 FONT_TO_CELL_RATIO = 1  # Glyph size relative to the cell height.
 TRUETYPE_TRACKING_FRACTION = -0.1  # Reduce the advance by 10% of the cell size.
 STROKE_FRACTION = 0.06  # Stroke width relative to the glyph size.
@@ -20,6 +21,7 @@ SUPERSAMPLE = 4
 ATLAS_COLUMNS = 6
 RESOURCE_XML = """<resources>
     <font id="ShiChenTime" filename="shichen-time.fnt" antialias="true" />
+    <font id="ShiChenDateTime" filename="shichen-date-time.fnt" antialias="true" />
 </resources>
 """
 
@@ -73,13 +75,15 @@ def rasterize_strokes(strokes: list[list[tuple[int, int]]], cell_size: int, font
     return mask.crop(mask.getbbox())
 
 
-def rasterize_truetype(path: Path, font_size: int) -> dict[str, Image.Image]:
+def rasterize_truetype(
+    path: Path, font_size: int, characters: list[str]
+) -> dict[str, Image.Image]:
     font = ImageFont.truetype(str(path), font_size * SUPERSAMPLE)
     # FreeType uses the same missing-glyph mask for unmapped characters.
     missing = font.getmask("\U0010FFFF", mode="L")
     missing_pixels = bytes(missing)
     glyphs = {}
-    for character in CHARACTERS:
+    for character in characters:
         mask = font.getmask(character, mode="L")
         bounds = mask.getbbox()
         pixels = bytes(mask)
@@ -102,7 +106,7 @@ def generate_font(path: Path, screen_size: int) -> None:
     cell_size = round(screen_size * CELL_FRACTION)
     font_size = round(cell_size * FONT_TO_CELL_RATIO)
     if path.suffix.lower() == ".ttf":
-        glyphs = rasterize_truetype(path, font_size)
+        glyphs = rasterize_truetype(path, font_size, CHARACTERS)
         advance = round(cell_size * (1 + TRUETYPE_TRACKING_FRACTION))
     else:
         glyphs = {
@@ -110,19 +114,35 @@ def generate_font(path: Path, screen_size: int) -> None:
             for character, strokes in load_strokes(path).items()
         }
         advance = cell_size
+    write_bitmap_font(glyphs, screen_size, "shichen-time", "ShiChen Time", cell_size, font_size, advance)
+
+
+def generate_date_time_font(path: Path, screen_size: int) -> None:
+    cell_size = round(screen_size * 0.065)
+    font_size = cell_size - 2
+    glyphs = rasterize_truetype(path, font_size, DATE_TIME_CHARACTERS)
+    write_bitmap_font(
+        glyphs, screen_size, "shichen-date-time", "ShiChen Date and Time", cell_size, font_size, cell_size
+    )
+
+
+def write_bitmap_font(
+    glyphs: dict[str, Image.Image], screen_size: int, filename: str, face_name: str,
+    cell_size: int, font_size: int, advance: int
+) -> None:
     width = ATLAS_COLUMNS * cell_size
-    height = ((len(CHARACTERS) + ATLAS_COLUMNS - 1) // ATLAS_COLUMNS) * cell_size
+    height = ((len(glyphs) + ATLAS_COLUMNS - 1) // ATLAS_COLUMNS) * cell_size
     atlas = Image.new("L", (width, height))
     descriptor = [
-        f'info face="ShiChen Time" size={font_size} bold=0 italic=0 charset="" '
+        f'info face="{face_name}" size={font_size} bold=0 italic=0 charset="" '
         'unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=0,0',
         f"common lineHeight={cell_size} base={cell_size} scaleW={width} scaleH={height} "
         "pages=1 packed=0 alphaChnl=0 redChnl=0 greenChnl=0 blueChnl=0",
-        'page id=0 file="shichen-time.png"',
-        f"chars count={len(CHARACTERS)}",
+        f'page id=0 file="{filename}.png"',
+        f"chars count={len(glyphs)}",
     ]
 
-    for index, character in enumerate(CHARACTERS):
+    for index, character in enumerate(sorted(glyphs)):
         glyph = glyphs[character]
         glyph_width, glyph_height = glyph.size
         row, column = divmod(index, ATLAS_COLUMNS)
@@ -142,8 +162,8 @@ def generate_font(path: Path, screen_size: int) -> None:
     output = PROJECT / resource_dir / "fonts"
     output.mkdir(parents=True, exist_ok=True)
     (output / "fonts.xml").write_text(RESOURCE_XML, encoding="utf-8")
-    (output / "shichen-time.fnt").write_text("\n".join(descriptor) + "\n", encoding="utf-8")
-    atlas.save(output / "shichen-time.png", optimize=True)
+    (output / f"{filename}.fnt").write_text("\n".join(descriptor) + "\n", encoding="utf-8")
+    atlas.save(output / f"{filename}.png", optimize=True)
 
 
 def main() -> None:
@@ -151,9 +171,14 @@ def main() -> None:
         description=__doc__,
         epilog="Requires Pillow.",
     )
-    parser.add_argument(
+    fonts = parser.add_mutually_exclusive_group()
+    fonts.add_argument(
         "--font", type=Path, default=SOURCE_FONT,
         help=f"path to a TrueType (.ttf) or Hershey font file (default: {SOURCE_FONT.name})",
+    )
+    fonts.add_argument(
+        "--date-time-font", type=Path,
+        help="generate the date and time font from NotoSansCJKsc-Regular.otf",
     )
     parser.add_argument(
         "screen_sizes", metavar="pixels", type=int, nargs="*",
@@ -161,7 +186,10 @@ def main() -> None:
     )
     args = parser.parse_args()
     for screen_size in args.screen_sizes or SCREEN_SIZES:
-        generate_font(args.font, screen_size)
+        if args.date_time_font:
+            generate_date_time_font(args.date_time_font, screen_size)
+        else:
+            generate_font(args.font, screen_size)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,9 @@ A Garmin Connect IQ watch face that tells time using the traditional Chinese **�
 
 Traditional Chinese timekeeping divides the day into twelve two-hour periods, each named after one of the Earthly Branches (地支). For example, 子时 runs from 23:00 to 01:00, crossing midnight. [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm)
 
-The watch face shows the branch and its first (初) or second (正) hour on the top line, and the 15-minute interval within that hour on the bottom line. At 23:15, it displays **子初** above **壹刻**.
+The two large lines show the branch and its first (初) or second (正) hour, followed by the 15-minute interval within that hour. At 23:15, they display **子初** above **壹刻**.
+
+**Show Date and Time** is on by default in the watch face settings. It adds the local calendar date above the large text and the 24-hour clock time below it. At 10:18 on December 9, these lines read **十二月九日** and **十点十八时**.
 
 ## Clock time lookup
 
@@ -23,7 +25,7 @@ The watch face shows the branch and its first (初) or second (正) hour on the 
 | 戌时 | 19:00–19:59 | 20:00–20:59 |
 | 亥时 | 21:00–21:59 | 22:00–22:59 |
 
-| Minutes past the hour | Bottom line |
+| Minutes past the hour | Quarter |
 | --- | --- |
 | 00–14 | 初刻 |
 | 15–29 | 壹刻 |
@@ -33,3 +35,5 @@ The watch face shows the branch and its first (初) or second (正) hour on the 
 ## Font credit
 
 The watch face uses **汉仪新蒂苏孝慈碑** (*Hanyi Senty Suci Tablet*). This project is for personal, non-commercial use, and fully open sourced. The font is subject to Senty Font’s terms. [Official font page](https://www.sentyfont.com/suci.htm)
+
+The small date and time lines use bitmap glyphs from **Noto Sans CJK SC Regular**. To regenerate them, run `python3 tools/generate_time_fonts.py --date-time-font path/to/NotoSansCJKsc-Regular.otf` with Pillow installed. [Source font](https://github.com/notofonts/noto-cjk/blob/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf) · [Font license](resources/fonts/NotoSansCJK-LICENSE.txt)

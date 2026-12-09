@@ -11,6 +11,7 @@ module Rez {
 
     module Fonts {
         (:initialized) var ShiChenTime as ResourceId;
+        (:initialized) var ShiChenDateTime as ResourceId;
     } // Fonts
 
     module Layouts {
@@ -22,14 +23,8 @@ module Rez {
     } // Layouts
 
     module Strings {
-        (:initialized) var ColorLightGray as ResourceId;
-        (:initialized) var ColorBlue as ResourceId;
-        (:initialized) var ColorRed as ResourceId;
-        (:initialized) var ForegroundColorTitle as ResourceId;
-        (:initialized) var BackgroundColorTitle as ResourceId;
-        (:initialized) var ColorDarkGray as ResourceId;
-        (:initialized) var ColorBlack as ResourceId;
-        (:initialized) var ColorWhite as ResourceId;
+        (:initialized) var LetterColorHexTitle as ResourceId;
+        (:initialized) var ShowDateTimeTitle as ResourceId;
         (:initialized) var AppName as ResourceId;
     } // Strings
 } // Rez

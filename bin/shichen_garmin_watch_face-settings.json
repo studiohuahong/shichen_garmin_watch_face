@@ -1,55 +1,31 @@
 {
   "settings" : [ {
-    "key" : "BackgroundColor",
-    "valueType" : "number",
-    "defaultValue" : 0,
-    "configTitle" : "BackgroundColorTitle",
+    "key" : "LetterColorHex",
+    "valueType" : "string",
+    "defaultValue" : "F5F2E8",
+    "configTitle" : "LetterColorHexTitle",
     "configPrompt" : null,
-    "configType" : "list",
+    "configType" : "alphaNumeric",
     "configError" : null,
     "configHelpUrl" : null,
     "configReadonly" : false,
     "configRequired" : false,
-    "configOptions" : [ {
-      "display" : "ColorBlack",
-      "value" : 0
-    }, {
-      "display" : "ColorDarkGray",
-      "value" : 5592405
-    }, {
-      "display" : "ColorLightGray",
-      "value" : 11184810
-    }, {
-      "display" : "ColorWhite",
-      "value" : 16777215
-    } ],
+    "configOptions" : null,
     "configMin" : null,
     "configMax" : null,
-    "configMaxLength" : null
+    "configMaxLength" : 6
   }, {
-    "key" : "ForegroundColor",
-    "valueType" : "number",
-    "defaultValue" : 16777215,
-    "configTitle" : "ForegroundColorTitle",
+    "key" : "ShowDateTime",
+    "valueType" : "boolean",
+    "defaultValue" : true,
+    "configTitle" : "ShowDateTimeTitle",
     "configPrompt" : null,
-    "configType" : "list",
+    "configType" : "boolean",
     "configError" : null,
     "configHelpUrl" : null,
     "configReadonly" : false,
     "configRequired" : false,
-    "configOptions" : [ {
-      "display" : "ColorBlack",
-      "value" : 0
-    }, {
-      "display" : "ColorBlue",
-      "value" : 255
-    }, {
-      "display" : "ColorRed",
-      "value" : 16711680
-    }, {
-      "display" : "ColorWhite",
-      "value" : 16777215
-    } ],
+    "configOptions" : null,
     "configMin" : null,
     "configMax" : null,
     "configMaxLength" : null
@@ -57,14 +33,8 @@
   "supportsLiveValidation" : false,
   "languages" : {
     "valyrian" : {
-      "ColorLightGray" : "Light Gray",
-      "ColorBlue" : "Blue",
-      "ColorRed" : "Red",
-      "ForegroundColorTitle" : "Foreground Color",
-      "BackgroundColorTitle" : "Background Color",
-      "ColorDarkGray" : "Dark Gray",
-      "ColorBlack" : "Black",
-      "ColorWhite" : "White",
+      "LetterColorHexTitle" : "Letter Color (RRGGBB)",
+      "ShowDateTimeTitle" : "Show Date and Time",
       "AppName" : "ShiChen"
     }
   }
