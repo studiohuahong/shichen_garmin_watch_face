@@ -12,7 +12,7 @@ class ShiChenView extends WatchUi.WatchFace {
     private const QUARTERS = ["初刻", "壹刻", "贰刻", "叁刻"];
     private const CHINESE_DIGITS = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
     private const ROW_GAP_PERCENT = -1.5; // Extra space between rows, as a percentage of screen height.
-    private const EXTRA_CLOCK_GAP = 5;
+    private const EXTRA_CLOCK_GAP = 0;
     private const DEFAULT_LETTER_COLOR = 0xF5F2E8;
     private var timeFont as FontResource?;
     private var dateTimeFont as FontResource?;

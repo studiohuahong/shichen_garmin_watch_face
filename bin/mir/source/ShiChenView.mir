@@ -122,7 +122,7 @@ class ShiChenView extends WatchUi.WatchFace {
     const ROW_GAP_PERCENT = -1.5;
     [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 15; @position = 18; @symbol_constdef = [EXTRA_CLOCK_GAP,15,18,33]; ]
     private
-    const EXTRA_CLOCK_GAP = 5;
+    const EXTRA_CLOCK_GAP = 0;
     [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 16; @position = 18; @symbol_constdef = [DEFAULT_LETTER_COLOR,16,18,38]; ]
     private
     const DEFAULT_LETTER_COLOR = 0xF5F2E8;
