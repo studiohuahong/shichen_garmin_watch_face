@@ -1,12 +1,14 @@
 # 时辰 · Shichen
 
+![shichen-hero](exports/shichen-hero.png)
+
 A Garmin Connect IQ watch face that tells time using the traditional Chinese **时辰** (*shíchén*) system. 
 
 Traditional Chinese timekeeping divides the day into twelve two-hour periods, each named after one of the Earthly Branches (地支). For example, 子时 runs from 23:00 to 01:00, crossing midnight. [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm)
 
 The two large lines show the branch and its first (初) or second (正) hour, followed by the 15-minute interval within that hour. At 23:15, they display **子初** above **壹刻**.
 
-**Show Date and Time** is on by default in the watch face settings. It adds the local calendar date above the large text and the 24-hour clock time below it. At 10:18 on December 9, these lines read **十二月九日** and **十点十八时**.
+**Show Date and Time** is on by default in the watch face settings. It adds the local calendar date above the large text and the 24-hour clock time below it. You can toggle off in the app setting for a cleaner layout.
 
 ## Clock time lookup
 

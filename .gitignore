@@ -1,0 +1,14 @@
+# macOS Finder metadata
+.DS_Store
+
+# Garmin Connect IQ build output and local signing keys
+/bin/
+/builds/
+*.prg
+*.prg.debug.xml
+developer_key*.der
+
+# Python font-generation cache
+__pycache__/
+*.pyc
+/.venv/
