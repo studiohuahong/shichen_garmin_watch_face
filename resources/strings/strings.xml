@@ -2,7 +2,15 @@
 
     <string id="AppName">ShiChen</string>
 
-    <string id="LetterColorHexTitle">Letter Color (RRGGBB)</string>
+    <string id="MainLetterColorHexTitle">Main Letter Color</string>
     <string id="ShowDateTimeTitle">Show Date and Time</string>
+    <string id="DateTimeColorTitle">Date and Time Color</string>
+    <string id="DateTimeLanguageTitle">Date and Time Language</string>
+    <string id="DateTimeLanguageSimplified">简体</string>
+    <string id="DateTimeLanguageTraditional">繁体</string>
+    <string id="DateTimeLanguageNumber">Number</string>
+    <string id="TimeFormatTitle">Time Format</string>
+    <string id="TimeFormat12Hour">12-Hour</string>
+    <string id="TimeFormat24Hour">24-Hour</string>
 
 </strings>

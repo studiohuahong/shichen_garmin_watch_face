@@ -2,8 +2,8 @@
   "settings" : [ {
     "key" : "LetterColorHex",
     "valueType" : "string",
-    "defaultValue" : "F5F2E8",
-    "configTitle" : "LetterColorHexTitle",
+    "defaultValue" : "#f5f2e8",
+    "configTitle" : "MainLetterColorHexTitle",
     "configPrompt" : null,
     "configType" : "alphaNumeric",
     "configError" : null,
@@ -13,7 +13,7 @@
     "configOptions" : null,
     "configMin" : null,
     "configMax" : null,
-    "configMaxLength" : 6
+    "configMaxLength" : 7
   }, {
     "key" : "ShowDateTime",
     "valueType" : "boolean",
@@ -29,12 +29,80 @@
     "configMin" : null,
     "configMax" : null,
     "configMaxLength" : null
+  }, {
+    "key" : "SmallLetterColorHex",
+    "valueType" : "string",
+    "defaultValue" : "#f5f2e8",
+    "configTitle" : "DateTimeColorTitle",
+    "configPrompt" : null,
+    "configType" : "alphaNumeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : 7
+  }, {
+    "key" : "DateTimeLanguage",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "DateTimeLanguageTitle",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "DateTimeLanguageSimplified",
+      "value" : 0
+    }, {
+      "display" : "DateTimeLanguageTraditional",
+      "value" : 2
+    }, {
+      "display" : "DateTimeLanguageNumber",
+      "value" : 1
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "TimeFormat",
+    "valueType" : "number",
+    "defaultValue" : 24,
+    "configTitle" : "TimeFormatTitle",
+    "configPrompt" : null,
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "TimeFormat12Hour",
+      "value" : 12
+    }, {
+      "display" : "TimeFormat24Hour",
+      "value" : 24
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
   } ],
   "supportsLiveValidation" : false,
   "languages" : {
     "valyrian" : {
-      "LetterColorHexTitle" : "Letter Color (RRGGBB)",
+      "MainLetterColorHexTitle" : "Main Letter Color",
+      "TimeFormatTitle" : "Time Format",
+      "DateTimeLanguageTraditional" : "繁体",
+      "DateTimeColorTitle" : "Date and Time Color",
+      "DateTimeLanguageSimplified" : "简体",
       "ShowDateTimeTitle" : "Show Date and Time",
+      "DateTimeLanguageTitle" : "Date and Time Language",
+      "DateTimeLanguageNumber" : "Number",
+      "TimeFormat12Hour" : "12-Hour",
+      "TimeFormat24Hour" : "24-Hour",
       "AppName" : "ShiChen"
     }
   }

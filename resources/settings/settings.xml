@@ -1,11 +1,30 @@
 <settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
 
-    <setting propertyKey="@Properties.LetterColorHex" title="@Strings.LetterColorHexTitle">
-        <settingConfig type="alphaNumeric" maxLength="6" />
+    <setting propertyKey="@Properties.LetterColorHex" title="@Strings.MainLetterColorHexTitle">
+        <settingConfig type="alphaNumeric" maxLength="7" />
     </setting>
 
     <setting propertyKey="@Properties.ShowDateTime" title="@Strings.ShowDateTimeTitle">
         <settingConfig type="boolean" />
+    </setting>
+
+    <setting propertyKey="@Properties.SmallLetterColorHex" title="@Strings.DateTimeColorTitle">
+        <settingConfig type="alphaNumeric" maxLength="7" />
+    </setting>
+
+    <setting propertyKey="@Properties.DateTimeLanguage" title="@Strings.DateTimeLanguageTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.DateTimeLanguageSimplified</listEntry>
+            <listEntry value="2">@Strings.DateTimeLanguageTraditional</listEntry>
+            <listEntry value="1">@Strings.DateTimeLanguageNumber</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.TimeFormat" title="@Strings.TimeFormatTitle">
+        <settingConfig type="list">
+            <listEntry value="12">@Strings.TimeFormat12Hour</listEntry>
+            <listEntry value="24">@Strings.TimeFormat24Hour</listEntry>
+        </settingConfig>
     </setting>
 
 </settings>

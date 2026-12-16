@@ -4,6 +4,7 @@
 # Garmin Connect IQ build output and local signing keys
 /bin/
 /builds/
+*.iq
 *.prg
 *.prg.debug.xml
 developer_key*.der

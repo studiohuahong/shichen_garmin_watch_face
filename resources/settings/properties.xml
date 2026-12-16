@@ -1,6 +1,9 @@
 <properties xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
 
-    <property id="LetterColorHex" type="string">F5F2E8</property>
+    <property id="LetterColorHex" type="string">#f5f2e8</property>
+    <property id="SmallLetterColorHex" type="string">#f5f2e8</property>
     <property id="ShowDateTime" type="boolean">true</property>
+    <property id="DateTimeLanguage" type="number">0</property>
+    <property id="TimeFormat" type="number">24</property>
 
 </properties>

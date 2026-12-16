@@ -23,8 +23,16 @@ module Rez {
     } // Layouts
 
     module Strings {
-        (:initialized) var LetterColorHexTitle as ResourceId;
+        (:initialized) var MainLetterColorHexTitle as ResourceId;
+        (:initialized) var TimeFormatTitle as ResourceId;
+        (:initialized) var DateTimeLanguageTraditional as ResourceId;
+        (:initialized) var DateTimeColorTitle as ResourceId;
+        (:initialized) var DateTimeLanguageSimplified as ResourceId;
         (:initialized) var ShowDateTimeTitle as ResourceId;
+        (:initialized) var DateTimeLanguageTitle as ResourceId;
+        (:initialized) var DateTimeLanguageNumber as ResourceId;
+        (:initialized) var TimeFormat12Hour as ResourceId;
+        (:initialized) var TimeFormat24Hour as ResourceId;
         (:initialized) var AppName as ResourceId;
     } // Strings
 

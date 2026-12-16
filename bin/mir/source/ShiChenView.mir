@@ -103,6 +103,21 @@ class ShiChenView extends WatchUi.WatchFace {
         %tmp.80 = dup %tmp.78;
         %tmp.81 = aputv %tmp.80 9 %tmp.79;
         putv self :CHINESE_DIGITS %tmp.81;
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 14 18 ]
+        %tmp.82 = newa 4;
+        %tmp.83 = "凌晨";
+        %tmp.84 = dup %tmp.82;
+        %tmp.85 = aputv %tmp.84 0 %tmp.83;
+        %tmp.86 = "上午";
+        %tmp.87 = dup %tmp.85;
+        %tmp.88 = aputv %tmp.87 1 %tmp.86;
+        %tmp.89 = "下午";
+        %tmp.90 = dup %tmp.88;
+        %tmp.91 = aputv %tmp.90 2 %tmp.89;
+        %tmp.92 = "晚上";
+        %tmp.93 = dup %tmp.91;
+        %tmp.94 = aputv %tmp.93 3 %tmp.92;
+        putv self :CHINESE_TIME_PREFIXES %tmp.94;
     }
     [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 9; ]
     static
@@ -117,783 +132,1213 @@ class ShiChenView extends WatchUi.WatchFace {
     [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 13; @position = 18; @symbol_constdef = [CHINESE_DIGITS,13,18,32]; ]
     private
     const CHINESE_DIGITS;
-    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 14; @position = 18; @symbol_constdef = [ROW_GAP_PERCENT,14,18,33]; ]
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 14; @position = 18; @symbol_constdef = [CHINESE_TIME_PREFIXES,14,18,39]; ]
     private
-    const ROW_GAP_PERCENT = 0;
-    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 15; @position = 18; @symbol_constdef = [EXTRA_CLOCK_GAP,15,18,33]; ]
+    const CHINESE_TIME_PREFIXES;
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 15; @position = 18; @symbol_constdef = [ROW_GAP_PERCENT,15,18,33]; ]
+    private
+    const ROW_GAP_PERCENT = -3;
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 16; @position = 18; @symbol_constdef = [MAIN_TEXT_RISE_PX,16,18,35]; ]
+    private
+    const MAIN_TEXT_RISE_PX = 3;
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 17; @position = 18; @symbol_constdef = [CHINESE_DATE_RISE_PX,17,18,38]; ]
+    private
+    const CHINESE_DATE_RISE_PX = 3;
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 18; @position = 18; @symbol_constdef = [EXTRA_CLOCK_GAP,18,18,33]; ]
     private
     const EXTRA_CLOCK_GAP = 0;
-    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 16; @position = 18; @symbol_constdef = [DEFAULT_LETTER_COLOR,16,18,38]; ]
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 19; @position = 18; @symbol_constdef = [DEFAULT_LETTER_COLOR,19,18,38]; ]
     private
     const DEFAULT_LETTER_COLOR = 0xF5F2E8;
-    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 17; @position = 16; @symbol_vardef = [timeFont,17,16,24]; @symbol_type<0> = [FontResource,17,28,40]; ]
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 21; @position = 18; @symbol_constdef = [DATE_TIME_LANGUAGE_NUMBER,21,18,43]; ]
+    private
+    const DATE_TIME_LANGUAGE_NUMBER = 1;
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 22; @position = 18; @symbol_constdef = [DATE_TIME_LANGUAGE_TRADITIONAL,22,18,48]; ]
+    private
+    const DATE_TIME_LANGUAGE_TRADITIONAL = 2;
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 23; @position = 16; @symbol_vardef = [timeFont,23,16,24]; @symbol_type<0> = [FontResource,23,28,40]; ]
     private
     var timeFont as FontResource or Null;
-    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 18; @position = 16; @symbol_vardef = [dateTimeFont,18,16,28]; @symbol_type<0> = [FontResource,18,32,44]; ]
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 24; @position = 16; @symbol_vardef = [dateTimeFont,24,16,28]; @symbol_type<0> = [FontResource,24,32,44]; ]
     private
     var dateTimeFont as FontResource or Null;
-    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 20; @symbol_functiondef = [initialize,20,13,23]; ]
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 26; @symbol_functiondef = [initialize,26,13,23]; ]
     function initialize() as Void {
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_20_26_22_4_start:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 21 8 ]
-        symbol [ WatchFace %tmp.2 21 8 17 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_26_26_28_4_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 27 8 ]
+        symbol [ WatchFace %tmp.2 27 8 17 ];
         %tmp.2 = getv ? :WatchFace;
-        symbol [ initialize %tmp.3 21 18 28 ];
+        symbol [ initialize %tmp.3 27 18 28 ];
         %tmp.3 = getv function %tmp.2 :initialize;
         invoke %tmp.2 %tmp.3();
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_20_26_22_4_stop:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_26_26_28_4_stop:
     }
-    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 24; @symbol_functiondef = [onLayout,24,13,21]; @symbol_param<0> = [dc,24,22,24]; @symbol_param<0>_type<0> = [Dc,24,28,30]; ]
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 30; @symbol_functiondef = [onLayout,30,13,21]; @symbol_param<0> = [dc,30,22,24]; @symbol_param<0>_type<0> = [Dc,30,28,30]; ]
     function onLayout(dc as Dc) as Void {
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_24_40_28_4_start:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 25 8 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_34_4_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 31 8 ]
         %tmp.1 = self;
-        symbol [ setLayout %tmp.2 25 8 17 ];
+        symbol [ setLayout %tmp.2 31 8 17 ];
         %tmp.2 = getv function %tmp.1 :setLayout;
-        symbol [ Rez %tmp.4 25 18 21 ];
+        symbol [ Rez %tmp.4 31 18 21 ];
         %tmp.4 = getv ? :Rez;
-        symbol [ Layouts %tmp.5 25 22 29 ];
+        symbol [ Layouts %tmp.5 31 22 29 ];
         %tmp.5 = getv %tmp.4 :Layouts;
-        symbol [ WatchFace %tmp.6 25 30 39 ];
+        symbol [ WatchFace %tmp.6 31 30 39 ];
         %tmp.6 = getv function %tmp.5 :WatchFace;
         %tmp.7 = lgetv %dc;
-        symbol [ dc %tmp.7 25 40 42 ];
+        symbol [ dc %tmp.7 31 40 42 ];
         %tmp.8 = invoke %tmp.5 %tmp.6(%tmp.7);
         invoke %tmp.1 %tmp.2(%tmp.8);
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 26 8 ]
-        symbol [ WatchUi %tmp.9 26 19 26 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 32 8 ]
+        symbol [ WatchUi %tmp.9 32 19 26 ];
         %tmp.9 = getm $.Toybox.WatchUi;
-        symbol [ loadResource %tmp.10 26 27 39 ];
+        symbol [ loadResource %tmp.10 32 27 39 ];
         %tmp.10 = getv function %tmp.9 :loadResource;
-        symbol [ Rez %tmp.12 26 40 43 ];
+        symbol [ Rez %tmp.12 32 40 43 ];
         %tmp.12 = getv ? :Rez;
-        symbol [ Fonts %tmp.13 26 44 49 ];
+        symbol [ Fonts %tmp.13 32 44 49 ];
         %tmp.13 = getv %tmp.12 :Fonts;
-        symbol [ ShiChenTime %tmp.14 26 50 61 ];
+        symbol [ ShiChenTime %tmp.14 32 50 61 ];
         %tmp.14 = getv %tmp.13 :ShiChenTime;
         %tmp.15 = invoke %tmp.9 %tmp.10(%tmp.14);
         %tmp.16 = as %tmp.15 FontResource;
-        symbol [ FontResource %tmp.16 26 66 78 ];
-        symbol [ timeFont ? 26 8 16 ];
+        symbol [ FontResource %tmp.16 32 66 78 ];
+        symbol [ timeFont ? 32 8 16 ];
         putv self :timeFont %tmp.16;
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 27 8 ]
-        symbol [ WatchUi %tmp.17 27 23 30 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 33 8 ]
+        symbol [ WatchUi %tmp.17 33 23 30 ];
         %tmp.17 = getm $.Toybox.WatchUi;
-        symbol [ loadResource %tmp.18 27 31 43 ];
+        symbol [ loadResource %tmp.18 33 31 43 ];
         %tmp.18 = getv function %tmp.17 :loadResource;
-        symbol [ Rez %tmp.20 27 44 47 ];
+        symbol [ Rez %tmp.20 33 44 47 ];
         %tmp.20 = getv ? :Rez;
-        symbol [ Fonts %tmp.21 27 48 53 ];
+        symbol [ Fonts %tmp.21 33 48 53 ];
         %tmp.21 = getv %tmp.20 :Fonts;
-        symbol [ ShiChenDateTime %tmp.22 27 54 69 ];
+        symbol [ ShiChenDateTime %tmp.22 33 54 69 ];
         %tmp.22 = getv %tmp.21 :ShiChenDateTime;
         %tmp.23 = invoke %tmp.17 %tmp.18(%tmp.22);
         %tmp.24 = as %tmp.23 FontResource;
-        symbol [ FontResource %tmp.24 27 74 86 ];
-        symbol [ dateTimeFont ? 27 8 20 ];
+        symbol [ FontResource %tmp.24 33 74 86 ];
+        symbol [ dateTimeFont ? 33 8 20 ];
         putv self :dateTimeFont %tmp.24;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_24_40_28_4_stop:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_34_4_stop:
     }
-    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 30; @symbol_functiondef = [onUpdate,30,13,21]; @symbol_param<0> = [dc,30,22,24]; @symbol_param<0>_type<0> = [Dc,30,28,30]; ]
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 36; @symbol_functiondef = [onUpdate,36,13,21]; @symbol_param<0> = [dc,36,22,24]; @symbol_param<0>_type<0> = [Dc,36,28,30]; ]
     function onUpdate(dc as Dc) as Void {
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 31 8 ]
-        symbol [ View %tmp.2 31 8 12 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 37 8 ]
+        symbol [ View %tmp.2 37 8 12 ];
         %tmp.2 = getv ? :View;
-        symbol [ onUpdate %tmp.3 31 13 21 ];
+        symbol [ onUpdate %tmp.3 37 13 21 ];
         %tmp.3 = getv function %tmp.2 :onUpdate;
         %tmp.4 = lgetv %dc;
-        symbol [ dc %tmp.4 31 22 24 ];
+        symbol [ dc %tmp.4 37 22 24 ];
         invoke %tmp.2 %tmp.3(%tmp.4);
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 33 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 39 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %clockTime.1 = local;
-        symbol [ clockTime %clockTime.1 33 12 21 ];
-        symbol [ System %tmp.5 33 24 30 ];
+        symbol [ clockTime %clockTime.1 39 12 21 ];
+        symbol [ System %tmp.5 39 24 30 ];
         %tmp.5 = getm $.Toybox.System;
-        symbol [ getClockTime %tmp.6 33 31 43 ];
+        symbol [ getClockTime %tmp.6 39 31 43 ];
         %tmp.6 = getv function %tmp.5 :getClockTime;
         %tmp.7 = invoke %tmp.5 %tmp.6();
         lputv %clockTime.1 %tmp.7;
-        symbol [ clockTime %clockTime.1 33 12 21 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 35 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ clockTime %clockTime.1 39 12 21 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 41 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %hour.2 = local;
-        symbol [ hour %hour.2 35 12 16 ];
+        symbol [ hour %hour.2 41 12 16 ];
         %tmp.8 = lgetv %clockTime.1;
-        symbol [ clockTime %tmp.8 35 20 29 ];
-        symbol [ hour %tmp.9 35 30 34 ];
+        symbol [ clockTime %tmp.8 41 20 29 ];
+        symbol [ hour %tmp.9 41 30 34 ];
         %tmp.9 = getv %tmp.8 :hour;
         %tmp.10 = 1;
         %tmp.11 = add %tmp.9 %tmp.10;
         %tmp.12 = 24;
         %tmp.13 = mod %tmp.11 %tmp.12;
         lputv %hour.2 %tmp.13;
-        symbol [ hour %hour.2 35 12 16 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 36 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ hour %hour.2 41 12 16 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 42 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %half.3 = local;
-        symbol [ half %half.3 36 12 16 ];
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_19_36_41_begin:
+        symbol [ half %half.3 42 12 16 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_42_19_42_41_begin:
         %tmp.14 = lgetv %hour.2;
-        symbol [ hour %tmp.14 36 19 23 ];
+        symbol [ hour %tmp.14 42 19 23 ];
         %tmp.15 = 2;
         %tmp.16 = mod %tmp.14 %tmp.15;
         %tmp.17 = 0;
         %tmp.18 = eq %tmp.16 %tmp.17;
-        bf %tmp.18 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_19_36_41_else_false;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_19_36_41_true:
+        bf %tmp.18 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_42_19_42_41_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_42_19_42_41_true:
         %tmp.19 = "初";
         push %tmp.19;
-        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_19_36_41_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_19_36_41_else_false:
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_42_19_42_41_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_42_19_42_41_else_false:
         %tmp.20 = "正";
         push %tmp.20;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_19_36_41_end:
-        %tmp.21 = phi [%tmp.18 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_19_36_41_begin] [%tmp.19 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_19_36_41_true] [%tmp.20 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_19_36_41_else_false] [%tmp.21 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_19_36_41_end];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_42_19_42_41_end:
+        %tmp.21 = phi [%tmp.18 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_42_19_42_41_begin] [%tmp.19 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_42_19_42_41_true] [%tmp.20 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_42_19_42_41_else_false] [%tmp.21 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_42_19_42_41_end];
         lputv %half.3 %tmp.21;
-        symbol [ half %half.3 36 12 16 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 37 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ half %half.3 42 12 16 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 43 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %hourRow.4 = local;
-        symbol [ hourRow %hourRow.4 37 12 19 ];
-        symbol [ BRANCHES %tmp.23 37 22 30 ];
+        symbol [ hourRow %hourRow.4 43 12 19 ];
+        symbol [ BRANCHES %tmp.23 43 22 30 ];
         %tmp.23 = getv ? :BRANCHES;
         %tmp.24 = lgetv %hour.2;
-        symbol [ hour %tmp.24 37 31 35 ];
+        symbol [ hour %tmp.24 43 31 35 ];
         %tmp.25 = 2;
         %tmp.26 = div %tmp.24 %tmp.25;
         %tmp.27 = agetv %tmp.23 %tmp.26;
         %tmp.28 = lgetv %half.3;
-        symbol [ half %tmp.28 37 43 47 ];
+        symbol [ half %tmp.28 43 43 47 ];
         %tmp.29 = add %tmp.27 %tmp.28;
         lputv %hourRow.4 %tmp.29;
-        symbol [ hourRow %hourRow.4 37 12 19 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 38 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ hourRow %hourRow.4 43 12 19 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 44 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %quarterRow.5 = local;
-        symbol [ quarterRow %quarterRow.5 38 12 22 ];
-        symbol [ QUARTERS %tmp.31 38 25 33 ];
+        symbol [ quarterRow %quarterRow.5 44 12 22 ];
+        symbol [ QUARTERS %tmp.31 44 25 33 ];
         %tmp.31 = getv ? :QUARTERS;
         %tmp.32 = lgetv %clockTime.1;
-        symbol [ clockTime %tmp.32 38 34 43 ];
-        symbol [ min %tmp.33 38 44 47 ];
+        symbol [ clockTime %tmp.32 44 34 43 ];
+        symbol [ min %tmp.33 44 44 47 ];
         %tmp.33 = getv %tmp.32 :min;
         %tmp.34 = 15;
         %tmp.35 = div %tmp.33 %tmp.34;
         %tmp.36 = agetv %tmp.31 %tmp.35;
         lputv %quarterRow.5 %tmp.36;
-        symbol [ quarterRow %quarterRow.5 38 12 22 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 40 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ quarterRow %quarterRow.5 44 12 22 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 46 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %font.6 = local;
-        symbol [ font %font.6 40 12 16 ];
-        symbol [ timeFont %tmp.38 40 19 27 ];
+        symbol [ font %font.6 46 12 16 ];
+        symbol [ timeFont %tmp.38 46 19 27 ];
         %tmp.38 = getv ? :timeFont;
         %tmp.39 = as %tmp.38 FontResource;
-        symbol [ FontResource %tmp.39 40 31 43 ];
+        symbol [ FontResource %tmp.39 46 31 43 ];
         lputv %font.6 %tmp.39;
-        symbol [ font %font.6 40 12 16 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 41 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ font %font.6 46 12 16 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 47 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %rowHeight.7 = local;
-        symbol [ rowHeight %rowHeight.7 41 12 21 ];
+        symbol [ rowHeight %rowHeight.7 47 12 21 ];
         %tmp.40 = lgetv %dc;
-        symbol [ dc %tmp.40 41 24 26 ];
-        symbol [ getFontHeight %tmp.41 41 27 40 ];
+        symbol [ dc %tmp.40 47 24 26 ];
+        symbol [ getFontHeight %tmp.41 47 27 40 ];
         %tmp.41 = getv function %tmp.40 :getFontHeight;
         %tmp.42 = lgetv %font.6;
-        symbol [ font %tmp.42 41 41 45 ];
+        symbol [ font %tmp.42 47 41 45 ];
         %tmp.43 = invoke %tmp.40 %tmp.41(%tmp.42);
         lputv %rowHeight.7 %tmp.43;
-        symbol [ rowHeight %rowHeight.7 41 12 21 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 42 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ rowHeight %rowHeight.7 47 12 21 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 48 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %centerX.8 = local;
-        symbol [ centerX %centerX.8 42 12 19 ];
+        symbol [ centerX %centerX.8 48 12 19 ];
         %tmp.44 = lgetv %dc;
-        symbol [ dc %tmp.44 42 22 24 ];
-        symbol [ getWidth %tmp.45 42 25 33 ];
+        symbol [ dc %tmp.44 48 22 24 ];
+        symbol [ getWidth %tmp.45 48 25 33 ];
         %tmp.45 = getv function %tmp.44 :getWidth;
         %tmp.46 = invoke %tmp.44 %tmp.45();
         %tmp.47 = 2;
         %tmp.48 = div %tmp.46 %tmp.47;
         lputv %centerX.8 %tmp.48;
-        symbol [ centerX %centerX.8 42 12 19 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 43 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ centerX %centerX.8 48 12 19 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 49 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %centerY.9 = local;
-        symbol [ centerY %centerY.9 43 12 19 ];
+        symbol [ centerY %centerY.9 49 12 19 ];
         %tmp.49 = lgetv %dc;
-        symbol [ dc %tmp.49 43 22 24 ];
-        symbol [ getHeight %tmp.50 43 25 34 ];
+        symbol [ dc %tmp.49 49 22 24 ];
+        symbol [ getHeight %tmp.50 49 25 34 ];
         %tmp.50 = getv function %tmp.49 :getHeight;
         %tmp.51 = invoke %tmp.49 %tmp.50();
         %tmp.52 = 2;
         %tmp.53 = div %tmp.51 %tmp.52;
         lputv %centerY.9 %tmp.53;
-        symbol [ centerY %centerY.9 43 12 19 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 44 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ centerY %centerY.9 49 12 19 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 50 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %showDateTime.10 = local;
-        symbol [ showDateTime %showDateTime.10 44 12 24 ];
-        symbol [ Application %tmp.54 44 27 38 ];
+        symbol [ showDateTime %showDateTime.10 50 12 24 ];
+        symbol [ Application %tmp.54 50 27 38 ];
         %tmp.54 = getm $.Toybox.Application;
-        symbol [ Properties %tmp.55 44 39 49 ];
+        symbol [ Properties %tmp.55 50 39 49 ];
         %tmp.55 = getv %tmp.54 :Properties;
-        symbol [ getValue %tmp.56 44 50 58 ];
+        symbol [ getValue %tmp.56 50 50 58 ];
         %tmp.56 = getv function %tmp.55 :getValue;
         %tmp.57 = "ShowDateTime";
         %tmp.58 = invoke %tmp.55 %tmp.56(%tmp.57);
         %tmp.59 = false;
         %tmp.60 = ne %tmp.58 %tmp.59;
         lputv %showDateTime.10 %tmp.60;
-        symbol [ showDateTime %showDateTime.10 44 12 24 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 45 8 ]
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_45_8_47_8_if_stmt:
+        symbol [ showDateTime %showDateTime.10 50 12 24 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 51 8 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_51_8_53_8_if_stmt:
         %tmp.61 = lgetv %showDateTime.10;
-        symbol [ showDateTime %tmp.61 45 12 24 ];
-        bf %tmp.61 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_45_8_47_8_if_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_45_8_47_8_if_true:
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_45_26_47_8_start:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 46 12 ]
+        symbol [ showDateTime %tmp.61 51 12 24 ];
+        bf %tmp.61 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_51_8_53_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_51_8_53_8_if_true:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_51_26_53_8_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 52 12 ]
         %tmp.62 = lgetv %centerY.9;
-        symbol [ centerY %tmp.62 46 12 19 ];
-        symbol [ EXTRA_CLOCK_GAP %tmp.64 46 23 38 ];
+        symbol [ centerY %tmp.62 52 12 19 ];
+        symbol [ EXTRA_CLOCK_GAP %tmp.64 52 23 38 ];
         %tmp.64 = getv ? :EXTRA_CLOCK_GAP;
         %tmp.65 = 2;
         %tmp.66 = div %tmp.64 %tmp.65;
         %tmp.67 = sub %tmp.62 %tmp.66;
         lputv %centerY.9 %tmp.67;
-        symbol [ centerY %centerY.9 46 12 19 ];
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_45_26_47_8_stop:
-        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_45_8_47_8_if_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_45_8_47_8_if_end:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 48 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ centerY %centerY.9 52 12 19 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_51_26_53_8_stop:
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_51_8_53_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_51_8_53_8_if_end:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 54 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %rowGap.11 = local;
-        symbol [ rowGap %rowGap.11 48 12 18 ];
+        symbol [ rowGap %rowGap.11 54 12 18 ];
         %tmp.68 = lgetv %dc;
-        symbol [ dc %tmp.68 48 21 23 ];
-        symbol [ getHeight %tmp.69 48 24 33 ];
+        symbol [ dc %tmp.68 54 21 23 ];
+        symbol [ getHeight %tmp.69 54 24 33 ];
         %tmp.69 = getv function %tmp.68 :getHeight;
         %tmp.70 = invoke %tmp.68 %tmp.69();
-        symbol [ ROW_GAP_PERCENT %tmp.72 48 38 53 ];
+        symbol [ ROW_GAP_PERCENT %tmp.72 54 38 53 ];
         %tmp.72 = getv ? :ROW_GAP_PERCENT;
         %tmp.73 = mul %tmp.70 %tmp.72;
         %tmp.74 = 100;
         %tmp.75 = div %tmp.73 %tmp.74;
         lputv %rowGap.11 %tmp.75;
-        symbol [ rowGap %rowGap.11 48 12 18 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 49 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ rowGap %rowGap.11 54 12 18 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 55 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %upperRowShift.12 = local;
-        symbol [ upperRowShift %upperRowShift.12 49 12 25 ];
+        symbol [ upperRowShift %upperRowShift.12 55 12 25 ];
         %tmp.76 = lgetv %rowGap.11;
-        symbol [ rowGap %tmp.76 49 28 34 ];
+        symbol [ rowGap %tmp.76 55 28 34 ];
         %tmp.77 = 2;
         %tmp.78 = div %tmp.76 %tmp.77;
         lputv %upperRowShift.12 %tmp.78;
-        symbol [ upperRowShift %upperRowShift.12 49 12 25 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 50 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ upperRowShift %upperRowShift.12 55 12 25 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 56 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %hourY.13 = local;
-        symbol [ hourY %hourY.13 50 12 17 ];
+        symbol [ hourY %hourY.13 56 12 17 ];
         %tmp.79 = lgetv %centerY.9;
-        symbol [ centerY %tmp.79 50 20 27 ];
+        symbol [ centerY %tmp.79 56 20 27 ];
         %tmp.80 = lgetv %rowHeight.7;
-        symbol [ rowHeight %tmp.80 50 30 39 ];
+        symbol [ rowHeight %tmp.80 56 30 39 ];
         %tmp.81 = sub %tmp.79 %tmp.80;
         %tmp.82 = lgetv %upperRowShift.12;
-        symbol [ upperRowShift %tmp.82 50 42 55 ];
+        symbol [ upperRowShift %tmp.82 56 42 55 ];
         %tmp.83 = sub %tmp.81 %tmp.82;
         lputv %hourY.13 %tmp.83;
-        symbol [ hourY %hourY.13 50 12 17 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 51 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop" ]
+        symbol [ hourY %hourY.13 56 12 17 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 57 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop" ]
         %quarterY.14 = local;
-        symbol [ quarterY %quarterY.14 51 12 20 ];
+        symbol [ quarterY %quarterY.14 57 12 20 ];
         %tmp.84 = lgetv %centerY.9;
-        symbol [ centerY %tmp.84 51 23 30 ];
+        symbol [ centerY %tmp.84 57 23 30 ];
         %tmp.85 = lgetv %rowGap.11;
-        symbol [ rowGap %tmp.85 51 34 40 ];
+        symbol [ rowGap %tmp.85 57 34 40 ];
         %tmp.86 = lgetv %upperRowShift.12;
-        symbol [ upperRowShift %tmp.86 51 43 56 ];
+        symbol [ upperRowShift %tmp.86 57 43 56 ];
         %tmp.87 = sub %tmp.85 %tmp.86;
         %tmp.88 = add %tmp.84 %tmp.87;
         lputv %quarterY.14 %tmp.88;
-        symbol [ quarterY %quarterY.14 51 12 20 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 52 8 ]
+        symbol [ quarterY %quarterY.14 57 12 20 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 58 8 ]
         %tmp.89 = lgetv %dc;
-        symbol [ dc %tmp.89 52 8 10 ];
-        symbol [ setColor %tmp.90 52 11 19 ];
+        symbol [ dc %tmp.89 58 8 10 ];
+        symbol [ setColor %tmp.90 58 11 19 ];
         %tmp.90 = getv function %tmp.89 :setColor;
         %tmp.91 = self;
-        symbol [ getLetterColor %tmp.92 52 20 34 ];
+        symbol [ getLetterColor %tmp.92 58 20 34 ];
         %tmp.92 = getv function %tmp.91 :getLetterColor;
-        %tmp.93 = invoke %tmp.91 %tmp.92();
-        symbol [ Graphics %tmp.94 52 38 46 ];
-        %tmp.94 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.95 52 47 64 ];
-        %tmp.95 = getv %tmp.94 :COLOR_TRANSPARENT;
-        invoke %tmp.89 %tmp.90(%tmp.93, %tmp.95);
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 53 8 ]
-        %tmp.96 = lgetv %dc;
-        symbol [ dc %tmp.96 53 8 10 ];
-        symbol [ drawText %tmp.97 53 11 19 ];
-        %tmp.97 = getv function %tmp.96 :drawText;
-        %tmp.98 = lgetv %centerX.8;
-        symbol [ centerX %tmp.98 53 20 27 ];
-        %tmp.99 = lgetv %hourY.13;
-        symbol [ hourY %tmp.99 53 29 34 ];
-        %tmp.100 = lgetv %font.6;
-        symbol [ font %tmp.100 53 36 40 ];
-        %tmp.101 = lgetv %hourRow.4;
-        symbol [ hourRow %tmp.101 53 42 49 ];
-        symbol [ Graphics %tmp.102 53 51 59 ];
-        %tmp.102 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.103 53 60 79 ];
-        %tmp.103 = getv %tmp.102 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.96 %tmp.97(%tmp.98, %tmp.99, %tmp.100, %tmp.101, %tmp.103);
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 54 8 ]
-        %tmp.104 = lgetv %dc;
-        symbol [ dc %tmp.104 54 8 10 ];
-        symbol [ drawText %tmp.105 54 11 19 ];
-        %tmp.105 = getv function %tmp.104 :drawText;
-        %tmp.106 = lgetv %centerX.8;
-        symbol [ centerX %tmp.106 54 20 27 ];
-        %tmp.107 = lgetv %quarterY.14;
-        symbol [ quarterY %tmp.107 54 29 37 ];
-        %tmp.108 = lgetv %font.6;
-        symbol [ font %tmp.108 54 39 43 ];
-        %tmp.109 = lgetv %quarterRow.5;
-        symbol [ quarterRow %tmp.109 54 45 55 ];
-        symbol [ Graphics %tmp.110 54 57 65 ];
-        %tmp.110 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.111 54 66 85 ];
-        %tmp.111 = getv %tmp.110 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.104 %tmp.105(%tmp.106, %tmp.107, %tmp.108, %tmp.109, %tmp.111);
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 56 8 ]
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_8_64_8_if_stmt:
-        %tmp.112 = lgetv %showDateTime.10;
-        symbol [ showDateTime %tmp.112 56 12 24 ];
-        bf %tmp.112 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_8_64_8_if_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_8_64_8_if_true:
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_start:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 57 12 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_stop" ]
-        %date.15 = local;
-        symbol [ date %date.15 57 16 20 ];
-        symbol [ Gregorian %tmp.113 57 23 32 ];
-        %tmp.113 = getm $.Toybox.Time.Gregorian;
-        symbol [ info %tmp.114 57 33 37 ];
-        %tmp.114 = getv function %tmp.113 :info;
-        symbol [ Time %tmp.115 57 38 42 ];
-        %tmp.115 = getm $.Toybox.Time;
-        symbol [ now %tmp.116 57 43 46 ];
-        %tmp.116 = getv function %tmp.115 :now;
-        %tmp.117 = invoke %tmp.115 %tmp.116();
-        symbol [ Time %tmp.118 57 50 54 ];
-        %tmp.118 = getm $.Toybox.Time;
-        symbol [ FORMAT_SHORT %tmp.119 57 55 67 ];
-        %tmp.119 = getv %tmp.118 :FORMAT_SHORT;
-        %tmp.120 = invoke %tmp.113 %tmp.114(%tmp.117, %tmp.119);
-        lputv %date.15 %tmp.120;
-        symbol [ date %date.15 57 16 20 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 58 12 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_stop" ]
-        %dateText.16 = local;
-        symbol [ dateText %dateText.16 58 16 24 ];
-        %tmp.121 = self;
-        symbol [ chineseNumber %tmp.122 58 27 40 ];
-        %tmp.122 = getv function %tmp.121 :chineseNumber;
-        %tmp.123 = lgetv %date.15;
-        symbol [ date %tmp.123 58 41 45 ];
-        symbol [ month %tmp.124 58 46 51 ];
-        %tmp.124 = getv %tmp.123 :month;
-        %tmp.125 = as %tmp.124 Number;
-        symbol [ Number %tmp.125 58 55 61 ];
-        %tmp.126 = invoke %tmp.121 %tmp.122(%tmp.125);
-        %tmp.127 = "月";
-        %tmp.128 = add %tmp.126 %tmp.127;
-        %tmp.129 = self;
-        symbol [ chineseNumber %tmp.130 58 71 84 ];
-        %tmp.130 = getv function %tmp.129 :chineseNumber;
-        %tmp.131 = lgetv %date.15;
-        symbol [ date %tmp.131 58 85 89 ];
-        symbol [ day %tmp.132 58 90 93 ];
-        %tmp.132 = getv %tmp.131 :day;
-        %tmp.133 = invoke %tmp.129 %tmp.130(%tmp.132);
-        %tmp.134 = add %tmp.128 %tmp.133;
-        %tmp.135 = "日";
-        %tmp.136 = add %tmp.134 %tmp.135;
-        lputv %dateText.16 %tmp.136;
-        symbol [ dateText %dateText.16 58 16 24 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 59 12 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_stop" ]
-        %timeText.17 = local;
-        symbol [ timeText %timeText.17 59 16 24 ];
-        %tmp.137 = self;
-        symbol [ chineseNumber %tmp.138 59 27 40 ];
-        %tmp.138 = getv function %tmp.137 :chineseNumber;
-        %tmp.139 = lgetv %clockTime.1;
-        symbol [ clockTime %tmp.139 59 41 50 ];
-        symbol [ hour %tmp.140 59 51 55 ];
-        %tmp.140 = getv %tmp.139 :hour;
-        %tmp.141 = invoke %tmp.137 %tmp.138(%tmp.140);
-        %tmp.142 = "点";
-        %tmp.143 = add %tmp.141 %tmp.142;
-        %tmp.144 = self;
-        symbol [ chineseNumber %tmp.145 59 65 78 ];
-        %tmp.145 = getv function %tmp.144 :chineseNumber;
-        %tmp.146 = lgetv %clockTime.1;
-        symbol [ clockTime %tmp.146 59 79 88 ];
-        symbol [ min %tmp.147 59 89 92 ];
-        %tmp.147 = getv %tmp.146 :min;
-        %tmp.148 = invoke %tmp.144 %tmp.145(%tmp.147);
-        %tmp.149 = add %tmp.143 %tmp.148;
-        %tmp.150 = "时";
-        %tmp.151 = add %tmp.149 %tmp.150;
-        lputv %timeText.17 %tmp.151;
-        symbol [ timeText %timeText.17 59 16 24 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 60 12 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_stop" ]
-        %smallFont.18 = local;
-        symbol [ smallFont %smallFont.18 60 16 25 ];
-        symbol [ dateTimeFont %tmp.153 60 28 40 ];
-        %tmp.153 = getv ? :dateTimeFont;
-        %tmp.154 = as %tmp.153 FontResource;
-        symbol [ FontResource %tmp.154 60 44 56 ];
-        lputv %smallFont.18 %tmp.154;
-        symbol [ smallFont %smallFont.18 60 16 25 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 61 12 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_stop" ]
-        %gap.19 = local;
-        symbol [ gap %gap.19 61 16 19 ];
-        %tmp.155 = lgetv %dc;
-        symbol [ dc %tmp.155 61 22 24 ];
-        symbol [ getHeight %tmp.156 61 25 34 ];
-        %tmp.156 = getv function %tmp.155 :getHeight;
-        %tmp.157 = invoke %tmp.155 %tmp.156();
-        %tmp.158 = 15;
-        %tmp.159 = div %tmp.157 %tmp.158;
-        lputv %gap.19 %tmp.159;
-        symbol [ gap %gap.19 61 16 19 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 62 12 ]
-        %tmp.160 = lgetv %dc;
-        symbol [ dc %tmp.160 62 12 14 ];
-        symbol [ drawText %tmp.161 62 15 23 ];
-        %tmp.161 = getv function %tmp.160 :drawText;
-        %tmp.162 = lgetv %centerX.8;
-        symbol [ centerX %tmp.162 62 24 31 ];
-        %tmp.163 = lgetv %hourY.13;
-        symbol [ hourY %tmp.163 62 33 38 ];
-        %tmp.164 = lgetv %gap.19;
-        symbol [ gap %tmp.164 62 41 44 ];
-        %tmp.165 = sub %tmp.163 %tmp.164;
-        %tmp.166 = lgetv %dc;
-        symbol [ dc %tmp.166 62 47 49 ];
-        symbol [ getFontHeight %tmp.167 62 50 63 ];
-        %tmp.167 = getv function %tmp.166 :getFontHeight;
-        %tmp.168 = lgetv %smallFont.18;
-        symbol [ smallFont %tmp.168 62 64 73 ];
-        %tmp.169 = invoke %tmp.166 %tmp.167(%tmp.168);
-        %tmp.170 = sub %tmp.165 %tmp.169;
-        %tmp.171 = lgetv %smallFont.18;
-        symbol [ smallFont %tmp.171 62 76 85 ];
-        %tmp.172 = lgetv %dateText.16;
-        symbol [ dateText %tmp.172 62 87 95 ];
-        symbol [ Graphics %tmp.173 62 97 105 ];
-        %tmp.173 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.174 62 106 125 ];
-        %tmp.174 = getv %tmp.173 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.160 %tmp.161(%tmp.162, %tmp.170, %tmp.171, %tmp.172, %tmp.174);
+        %tmp.93 = "LetterColorHex";
+        %tmp.94 = invoke %tmp.91 %tmp.92(%tmp.93);
+        symbol [ Graphics %tmp.95 58 54 62 ];
+        %tmp.95 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.96 58 63 80 ];
+        %tmp.96 = getv %tmp.95 :COLOR_TRANSPARENT;
+        invoke %tmp.89 %tmp.90(%tmp.94, %tmp.96);
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 59 8 ]
+        %tmp.97 = lgetv %dc;
+        symbol [ dc %tmp.97 59 8 10 ];
+        symbol [ drawText %tmp.98 59 11 19 ];
+        %tmp.98 = getv function %tmp.97 :drawText;
+        %tmp.99 = lgetv %centerX.8;
+        symbol [ centerX %tmp.99 59 20 27 ];
+        %tmp.100 = lgetv %hourY.13;
+        symbol [ hourY %tmp.100 59 29 34 ];
+        symbol [ MAIN_TEXT_RISE_PX %tmp.102 59 37 54 ];
+        %tmp.102 = getv ? :MAIN_TEXT_RISE_PX;
+        %tmp.103 = sub %tmp.100 %tmp.102;
+        %tmp.104 = lgetv %font.6;
+        symbol [ font %tmp.104 59 56 60 ];
+        %tmp.105 = lgetv %hourRow.4;
+        symbol [ hourRow %tmp.105 59 62 69 ];
+        symbol [ Graphics %tmp.106 59 71 79 ];
+        %tmp.106 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.107 59 80 99 ];
+        %tmp.107 = getv %tmp.106 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.97 %tmp.98(%tmp.99, %tmp.103, %tmp.104, %tmp.105, %tmp.107);
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 60 8 ]
+        %tmp.108 = lgetv %dc;
+        symbol [ dc %tmp.108 60 8 10 ];
+        symbol [ drawText %tmp.109 60 11 19 ];
+        %tmp.109 = getv function %tmp.108 :drawText;
+        %tmp.110 = lgetv %centerX.8;
+        symbol [ centerX %tmp.110 60 20 27 ];
+        %tmp.111 = lgetv %quarterY.14;
+        symbol [ quarterY %tmp.111 60 29 37 ];
+        symbol [ MAIN_TEXT_RISE_PX %tmp.113 60 40 57 ];
+        %tmp.113 = getv ? :MAIN_TEXT_RISE_PX;
+        %tmp.114 = sub %tmp.111 %tmp.113;
+        %tmp.115 = lgetv %font.6;
+        symbol [ font %tmp.115 60 59 63 ];
+        %tmp.116 = lgetv %quarterRow.5;
+        symbol [ quarterRow %tmp.116 60 65 75 ];
+        symbol [ Graphics %tmp.117 60 77 85 ];
+        %tmp.117 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.118 60 86 105 ];
+        %tmp.118 = getv %tmp.117 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.108 %tmp.109(%tmp.110, %tmp.114, %tmp.115, %tmp.116, %tmp.118);
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 62 8 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_8_85_8_if_stmt:
+        %tmp.119 = lgetv %showDateTime.10;
+        symbol [ showDateTime %tmp.119 62 12 24 ];
+        bf %tmp.119 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_8_85_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_8_85_8_if_true:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start:
 [ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 63 12 ]
-        %tmp.175 = lgetv %dc;
-        symbol [ dc %tmp.175 63 12 14 ];
-        symbol [ drawText %tmp.176 63 15 23 ];
-        %tmp.176 = getv function %tmp.175 :drawText;
-        %tmp.177 = lgetv %centerX.8;
-        symbol [ centerX %tmp.177 63 24 31 ];
-        %tmp.178 = lgetv %quarterY.14;
-        symbol [ quarterY %tmp.178 63 33 41 ];
-        %tmp.179 = lgetv %rowHeight.7;
-        symbol [ rowHeight %tmp.179 63 44 53 ];
-        %tmp.180 = add %tmp.178 %tmp.179;
-        %tmp.181 = lgetv %gap.19;
-        symbol [ gap %tmp.181 63 56 59 ];
-        %tmp.182 = add %tmp.180 %tmp.181;
-        symbol [ EXTRA_CLOCK_GAP %tmp.184 63 62 77 ];
-        %tmp.184 = getv ? :EXTRA_CLOCK_GAP;
-        %tmp.185 = add %tmp.182 %tmp.184;
-        %tmp.186 = lgetv %smallFont.18;
-        symbol [ smallFont %tmp.186 63 79 88 ];
-        %tmp.187 = lgetv %timeText.17;
-        symbol [ timeText %tmp.187 63 90 98 ];
-        symbol [ Graphics %tmp.188 63 100 108 ];
-        %tmp.188 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.189 63 109 128 ];
-        %tmp.189 = getv %tmp.188 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.175 %tmp.176(%tmp.177, %tmp.185, %tmp.186, %tmp.187, %tmp.189);
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_26_64_8_stop:
-        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_8_64_8_if_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_56_8_64_8_if_end:
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_30_40_65_4_stop:
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %date.15 = local;
+        symbol [ date %date.15 63 16 20 ];
+        symbol [ Gregorian %tmp.120 63 23 32 ];
+        %tmp.120 = getm $.Toybox.Time.Gregorian;
+        symbol [ info %tmp.121 63 33 37 ];
+        %tmp.121 = getv function %tmp.120 :info;
+        symbol [ Time %tmp.122 63 38 42 ];
+        %tmp.122 = getm $.Toybox.Time;
+        symbol [ now %tmp.123 63 43 46 ];
+        %tmp.123 = getv function %tmp.122 :now;
+        %tmp.124 = invoke %tmp.122 %tmp.123();
+        symbol [ Time %tmp.125 63 50 54 ];
+        %tmp.125 = getm $.Toybox.Time;
+        symbol [ FORMAT_SHORT %tmp.126 63 55 67 ];
+        %tmp.126 = getv %tmp.125 :FORMAT_SHORT;
+        %tmp.127 = invoke %tmp.120 %tmp.121(%tmp.124, %tmp.126);
+        lputv %date.15 %tmp.127;
+        symbol [ date %date.15 63 16 20 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 64 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %month.16 = local;
+        symbol [ month %month.16 64 16 21 ];
+        %tmp.128 = lgetv %date.15;
+        symbol [ date %tmp.128 64 24 28 ];
+        symbol [ month %tmp.129 64 29 34 ];
+        %tmp.129 = getv %tmp.128 :month;
+        %tmp.130 = as %tmp.129 Number;
+        symbol [ Number %tmp.130 64 38 44 ];
+        lputv %month.16 %tmp.130;
+        symbol [ month %month.16 64 16 21 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 65 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %language.17 = local;
+        symbol [ language %language.17 65 16 24 ];
+        symbol [ Application %tmp.131 65 27 38 ];
+        %tmp.131 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.132 65 39 49 ];
+        %tmp.132 = getv %tmp.131 :Properties;
+        symbol [ getValue %tmp.133 65 50 58 ];
+        %tmp.133 = getv function %tmp.132 :getValue;
+        %tmp.134 = "DateTimeLanguage";
+        %tmp.135 = invoke %tmp.132 %tmp.133(%tmp.134);
+        lputv %language.17 %tmp.135;
+        symbol [ language %language.17 65 16 24 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 66 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %useNumbers.18 = local;
+        symbol [ useNumbers %useNumbers.18 66 16 26 ];
+        %tmp.136 = lgetv %language.17;
+        symbol [ language %tmp.136 66 29 37 ];
+        symbol [ DATE_TIME_LANGUAGE_NUMBER %tmp.138 66 41 66 ];
+        %tmp.138 = getv ? :DATE_TIME_LANGUAGE_NUMBER;
+        %tmp.139 = eq %tmp.136 %tmp.138;
+        lputv %useNumbers.18 %tmp.139;
+        symbol [ useNumbers %useNumbers.18 66 16 26 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 67 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %use12Hour.19 = local;
+        symbol [ use12Hour %use12Hour.19 67 16 25 ];
+        symbol [ Application %tmp.140 67 28 39 ];
+        %tmp.140 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.141 67 40 50 ];
+        %tmp.141 = getv %tmp.140 :Properties;
+        symbol [ getValue %tmp.142 67 51 59 ];
+        %tmp.142 = getv function %tmp.141 :getValue;
+        %tmp.143 = "TimeFormat";
+        %tmp.144 = invoke %tmp.141 %tmp.142(%tmp.143);
+        %tmp.145 = 12;
+        %tmp.146 = eq %tmp.144 %tmp.145;
+        lputv %use12Hour.19 %tmp.146;
+        symbol [ use12Hour %use12Hour.19 67 16 25 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 68 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %dateText.20 = local;
+        symbol [ dateText %dateText.20 68 16 24 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 69 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %smallFont.21 = local;
+        symbol [ smallFont %smallFont.21 69 16 25 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 70 12 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_70_12_76_12_if_stmt:
+        %tmp.147 = lgetv %useNumbers.18;
+        symbol [ useNumbers %tmp.147 70 16 26 ];
+        bf %tmp.147 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_70_12_76_12_if_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_70_12_76_12_if_true:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_70_28_73_12_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 71 16 ]
+        %tmp.148 = lgetv %month.16;
+        symbol [ month %tmp.148 71 27 32 ];
+        symbol [ format %tmp.149 71 33 39 ];
+        %tmp.149 = getv function %tmp.148 :format;
+        %tmp.150 = "%02d";
+        %tmp.151 = invoke %tmp.148 %tmp.149(%tmp.150);
+        %tmp.152 = "/";
+        %tmp.153 = add %tmp.151 %tmp.152;
+        %tmp.154 = lgetv %date.15;
+        symbol [ date %tmp.154 71 56 60 ];
+        symbol [ day %tmp.155 71 61 64 ];
+        %tmp.155 = getv %tmp.154 :day;
+        symbol [ format %tmp.156 71 65 71 ];
+        %tmp.156 = getv function %tmp.155 :format;
+        %tmp.157 = "%02d";
+        %tmp.158 = invoke %tmp.155 %tmp.156(%tmp.157);
+        %tmp.159 = add %tmp.153 %tmp.158;
+        lputv %dateText.20 %tmp.159;
+        symbol [ dateText %dateText.20 71 16 24 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 72 16 ]
+        symbol [ Graphics %tmp.160 72 28 36 ];
+        %tmp.160 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.161 72 37 47 ];
+        %tmp.161 = getv %tmp.160 :FONT_XTINY;
+        lputv %smallFont.21 %tmp.161;
+        symbol [ smallFont %smallFont.21 72 16 25 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_70_28_73_12_stop:
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_70_12_76_12_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_70_12_76_12_if_else_false:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_73_19_76_12_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 74 16 ]
+        %tmp.162 = self;
+        symbol [ chineseNumber %tmp.163 74 27 40 ];
+        %tmp.163 = getv function %tmp.162 :chineseNumber;
+        %tmp.164 = lgetv %month.16;
+        symbol [ month %tmp.164 74 41 46 ];
+        %tmp.165 = invoke %tmp.162 %tmp.163(%tmp.164);
+        %tmp.166 = "月";
+        %tmp.167 = add %tmp.165 %tmp.166;
+        %tmp.168 = self;
+        symbol [ chineseNumber %tmp.169 74 56 69 ];
+        %tmp.169 = getv function %tmp.168 :chineseNumber;
+        %tmp.170 = lgetv %date.15;
+        symbol [ date %tmp.170 74 70 74 ];
+        symbol [ day %tmp.171 74 75 78 ];
+        %tmp.171 = getv %tmp.170 :day;
+        %tmp.172 = invoke %tmp.168 %tmp.169(%tmp.171);
+        %tmp.173 = add %tmp.167 %tmp.172;
+        %tmp.174 = "日";
+        %tmp.175 = add %tmp.173 %tmp.174;
+        lputv %dateText.20 %tmp.175;
+        symbol [ dateText %dateText.20 74 16 24 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 75 16 ]
+        symbol [ dateTimeFont %tmp.177 75 28 40 ];
+        %tmp.177 = getv ? :dateTimeFont;
+        %tmp.178 = as %tmp.177 FontResource;
+        symbol [ FontResource %tmp.178 75 44 56 ];
+        lputv %smallFont.21 %tmp.178;
+        symbol [ smallFont %smallFont.21 75 16 25 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_73_19_76_12_stop:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_70_12_76_12_if_end:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 77 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %timeText.22 = local;
+        symbol [ timeText %timeText.22 77 16 24 ];
+        %tmp.179 = self;
+        symbol [ formatClockTime %tmp.180 77 27 42 ];
+        %tmp.180 = getv function %tmp.179 :formatClockTime;
+        %tmp.181 = lgetv %clockTime.1;
+        symbol [ clockTime %tmp.181 77 43 52 ];
+        symbol [ hour %tmp.182 77 53 57 ];
+        %tmp.182 = getv %tmp.181 :hour;
+        %tmp.183 = lgetv %clockTime.1;
+        symbol [ clockTime %tmp.183 77 59 68 ];
+        symbol [ min %tmp.184 77 69 72 ];
+        %tmp.184 = getv %tmp.183 :min;
+        %tmp.185 = lgetv %language.17;
+        symbol [ language %tmp.185 77 74 82 ];
+        %tmp.186 = lgetv %use12Hour.19;
+        symbol [ use12Hour %tmp.186 77 84 93 ];
+        %tmp.187 = invoke %tmp.179 %tmp.180(%tmp.182, %tmp.184, %tmp.185, %tmp.186);
+        lputv %timeText.22 %tmp.187;
+        symbol [ timeText %timeText.22 77 16 24 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 78 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %gap.23 = local;
+        symbol [ gap %gap.23 78 16 19 ];
+        %tmp.188 = lgetv %dc;
+        symbol [ dc %tmp.188 78 22 24 ];
+        symbol [ getHeight %tmp.189 78 25 34 ];
+        %tmp.189 = getv function %tmp.188 :getHeight;
+        %tmp.190 = invoke %tmp.188 %tmp.189();
+        %tmp.191 = 15;
+        %tmp.192 = div %tmp.190 %tmp.191;
+        lputv %gap.23 %tmp.192;
+        symbol [ gap %gap.23 78 16 19 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 79 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %dateRise.24 = local;
+        symbol [ dateRise %dateRise.24 79 16 24 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_27_79_44_begin:
+        %tmp.193 = lgetv %useNumbers.18;
+        symbol [ useNumbers %tmp.193 79 27 37 ];
+        bf %tmp.193 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_27_79_44_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_27_79_44_true:
+        %tmp.194 = 0;
+        push %tmp.194;
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_27_79_44_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_27_79_44_else_false:
+        symbol [ CHINESE_DATE_RISE_PX %tmp.196 79 44 64 ];
+        %tmp.196 = getv ? :CHINESE_DATE_RISE_PX;
+        push %tmp.196;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_27_79_44_end:
+        %tmp.197 = phi [%tmp.193 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_27_79_44_begin] [%tmp.194 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_27_79_44_true] [%tmp.196 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_27_79_44_else_false] [%tmp.197 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_27_79_44_end];
+        lputv %dateRise.24 %tmp.197;
+        symbol [ dateRise %dateRise.24 79 16 24 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 80 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %dateY.25 = local;
+        symbol [ dateY %dateY.25 80 16 21 ];
+        %tmp.198 = lgetv %hourY.13;
+        symbol [ hourY %tmp.198 80 24 29 ];
+        %tmp.199 = lgetv %gap.23;
+        symbol [ gap %tmp.199 80 32 35 ];
+        %tmp.200 = sub %tmp.198 %tmp.199;
+        %tmp.201 = lgetv %dc;
+        symbol [ dc %tmp.201 80 38 40 ];
+        symbol [ getFontHeight %tmp.202 80 41 54 ];
+        %tmp.202 = getv function %tmp.201 :getFontHeight;
+        %tmp.203 = lgetv %smallFont.21;
+        symbol [ smallFont %tmp.203 80 55 64 ];
+        %tmp.204 = invoke %tmp.201 %tmp.202(%tmp.203);
+        %tmp.205 = sub %tmp.200 %tmp.204;
+        %tmp.206 = lgetv %dateRise.24;
+        symbol [ dateRise %tmp.206 80 68 76 ];
+        %tmp.207 = sub %tmp.205 %tmp.206;
+        lputv %dateY.25 %tmp.207;
+        symbol [ dateY %dateY.25 80 16 21 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 81 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop" ]
+        %timeY.26 = local;
+        symbol [ timeY %timeY.26 81 16 21 ];
+        %tmp.208 = lgetv %quarterY.14;
+        symbol [ quarterY %tmp.208 81 24 32 ];
+        %tmp.209 = lgetv %rowHeight.7;
+        symbol [ rowHeight %tmp.209 81 35 44 ];
+        %tmp.210 = add %tmp.208 %tmp.209;
+        %tmp.211 = lgetv %gap.23;
+        symbol [ gap %tmp.211 81 47 50 ];
+        %tmp.212 = add %tmp.210 %tmp.211;
+        symbol [ EXTRA_CLOCK_GAP %tmp.214 81 53 68 ];
+        %tmp.214 = getv ? :EXTRA_CLOCK_GAP;
+        %tmp.215 = add %tmp.212 %tmp.214;
+        lputv %timeY.26 %tmp.215;
+        symbol [ timeY %timeY.26 81 16 21 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 82 12 ]
+        %tmp.216 = lgetv %dc;
+        symbol [ dc %tmp.216 82 12 14 ];
+        symbol [ setColor %tmp.217 82 15 23 ];
+        %tmp.217 = getv function %tmp.216 :setColor;
+        %tmp.218 = self;
+        symbol [ getLetterColor %tmp.219 82 24 38 ];
+        %tmp.219 = getv function %tmp.218 :getLetterColor;
+        %tmp.220 = "SmallLetterColorHex";
+        %tmp.221 = invoke %tmp.218 %tmp.219(%tmp.220);
+        symbol [ Graphics %tmp.222 82 63 71 ];
+        %tmp.222 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.223 82 72 89 ];
+        %tmp.223 = getv %tmp.222 :COLOR_TRANSPARENT;
+        invoke %tmp.216 %tmp.217(%tmp.221, %tmp.223);
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 83 12 ]
+        %tmp.224 = lgetv %dc;
+        symbol [ dc %tmp.224 83 12 14 ];
+        symbol [ drawText %tmp.225 83 15 23 ];
+        %tmp.225 = getv function %tmp.224 :drawText;
+        %tmp.226 = lgetv %centerX.8;
+        symbol [ centerX %tmp.226 83 24 31 ];
+        %tmp.227 = lgetv %dateY.25;
+        symbol [ dateY %tmp.227 83 33 38 ];
+        %tmp.228 = lgetv %smallFont.21;
+        symbol [ smallFont %tmp.228 83 40 49 ];
+        %tmp.229 = lgetv %dateText.20;
+        symbol [ dateText %tmp.229 83 51 59 ];
+        symbol [ Graphics %tmp.230 83 61 69 ];
+        %tmp.230 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.231 83 70 89 ];
+        %tmp.231 = getv %tmp.230 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.224 %tmp.225(%tmp.226, %tmp.227, %tmp.228, %tmp.229, %tmp.231);
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 84 12 ]
+        %tmp.232 = lgetv %dc;
+        symbol [ dc %tmp.232 84 12 14 ];
+        symbol [ drawText %tmp.233 84 15 23 ];
+        %tmp.233 = getv function %tmp.232 :drawText;
+        %tmp.234 = lgetv %centerX.8;
+        symbol [ centerX %tmp.234 84 24 31 ];
+        %tmp.235 = lgetv %timeY.26;
+        symbol [ timeY %tmp.235 84 33 38 ];
+        %tmp.236 = lgetv %smallFont.21;
+        symbol [ smallFont %tmp.236 84 40 49 ];
+        %tmp.237 = lgetv %timeText.22;
+        symbol [ timeText %tmp.237 84 51 59 ];
+        symbol [ Graphics %tmp.238 84 61 69 ];
+        %tmp.238 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.239 84 70 89 ];
+        %tmp.239 = getv %tmp.238 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.232 %tmp.233(%tmp.234, %tmp.235, %tmp.236, %tmp.237, %tmp.239);
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_26_85_8_stop:
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_8_85_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_62_8_85_8_if_end:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_36_40_86_4_stop:
     }
-    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 67; @symbol_functiondef = [chineseNumber,67,21,34]; @symbol_param<0> = [value,67,35,40]; @symbol_param<0>_type<0> = [Number,67,44,50]; @symbol_return<0> = [String,67,55,61]; ]
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 88; @symbol_functiondef = [formatClockTime,88,21,36]; @symbol_param<0> = [hour,88,37,41]; @symbol_param<0>_type<0> = [Number,88,45,51]; @symbol_param<1> = [minute,88,53,59]; @symbol_param<1>_type<0> = [Number,88,63,69]; @symbol_param<2> = [language,88,71,79]; @symbol_param<2>_type<0> = [Application,88,83,94]; @symbol_param<2>_type<1> = [Properties,88,95,105]; @symbol_param<2>_type<2> = [ValueType,88,106,115]; @symbol_param<3> = [use12Hour,88,117,126]; @symbol_param<3>_type<0> = [Boolean,88,130,137]; @symbol_return<0> = [String,88,142,148]; ]
+    private
+    function formatClockTime(hour as Number, minute as Number, language as Application.Properties.ValueType, use12Hour as Boolean) as String {
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_88_149_104_4_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 90 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_88_149_104_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_88_149_104_4_stop" ]
+        %displayHour.1 = local;
+        symbol [ displayHour %displayHour.1 90 12 23 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_90_26_90_63_begin:
+        %tmp.1 = lgetv %use12Hour;
+        symbol [ use12Hour %tmp.1 90 26 35 ];
+        bf %tmp.1 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_90_26_90_63_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_90_26_90_63_true:
+        %tmp.2 = lgetv %hour;
+        symbol [ hour %tmp.2 90 40 44 ];
+        %tmp.3 = 11;
+        %tmp.4 = add %tmp.2 %tmp.3;
+        %tmp.5 = 12;
+        %tmp.6 = mod %tmp.4 %tmp.5;
+        %tmp.7 = 1;
+        %tmp.8 = add %tmp.6 %tmp.7;
+        push %tmp.8;
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_90_26_90_63_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_90_26_90_63_else_false:
+        %tmp.9 = lgetv %hour;
+        symbol [ hour %tmp.9 90 63 67 ];
+        push %tmp.9;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_90_26_90_63_end:
+        %tmp.10 = phi [%tmp.1 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_90_26_90_63_begin] [%tmp.8 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_90_26_90_63_true] [%tmp.9 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_90_26_90_63_else_false] [%tmp.10 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_90_26_90_63_end];
+        lputv %displayHour.1 %tmp.10;
+        symbol [ displayHour %displayHour.1 90 12 23 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 91 8 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_91_8_95_8_if_stmt:
+        %tmp.11 = lgetv %language;
+        symbol [ language %tmp.11 91 12 20 ];
+        symbol [ DATE_TIME_LANGUAGE_NUMBER %tmp.13 91 24 49 ];
+        %tmp.13 = getv ? :DATE_TIME_LANGUAGE_NUMBER;
+        %tmp.14 = eq %tmp.11 %tmp.13;
+        bf %tmp.14 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_91_8_95_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_91_8_95_8_if_true:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_91_51_95_8_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 92 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_91_51_95_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_91_51_95_8_stop" ]
+        %hourText.2 = local;
+        symbol [ hourText %hourText.2 92 16 24 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_92_27_92_91_begin:
+        %tmp.15 = lgetv %use12Hour;
+        symbol [ use12Hour %tmp.15 92 27 36 ];
+        bf %tmp.15 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_92_27_92_91_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_92_27_92_91_true:
+        %tmp.16 = lgetv %displayHour.1;
+        symbol [ displayHour %tmp.16 92 39 50 ];
+        symbol [ format %tmp.17 92 51 57 ];
+        %tmp.17 = getv function %tmp.16 :format;
+        %tmp.18 = "%d";
+        %tmp.19 = invoke %tmp.16 %tmp.17(%tmp.18);
+        push %tmp.19;
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_92_27_92_91_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_92_27_92_91_else_false:
+        %tmp.20 = lgetv %displayHour.1;
+        symbol [ displayHour %tmp.20 92 66 77 ];
+        symbol [ format %tmp.21 92 78 84 ];
+        %tmp.21 = getv function %tmp.20 :format;
+        %tmp.22 = "%02d";
+        %tmp.23 = invoke %tmp.20 %tmp.21(%tmp.22);
+        push %tmp.23;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_92_27_92_91_end:
+        %tmp.24 = phi [%tmp.15 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_92_27_92_91_begin] [%tmp.19 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_92_27_92_91_true] [%tmp.23 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_92_27_92_91_else_false] [%tmp.24 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_92_27_92_91_end];
+        lputv %hourText.2 %tmp.24;
+        symbol [ hourText %hourText.2 92 16 24 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 93 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_91_51_95_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_91_51_95_8_stop" ]
+        %period.3 = local;
+        symbol [ period %period.3 93 16 22 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_25_93_65_begin:
+        %tmp.25 = lgetv %use12Hour;
+        symbol [ use12Hour %tmp.25 93 25 34 ];
+        bf %tmp.25 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_25_93_65_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_25_93_65_true:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_38_93_57_begin:
+        %tmp.26 = lgetv %hour;
+        symbol [ hour %tmp.26 93 38 42 ];
+        %tmp.27 = 12;
+        %tmp.28 = lt %tmp.26 %tmp.27;
+        bf %tmp.28 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_38_93_57_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_38_93_57_true:
+        %tmp.29 = "AM";
+        push %tmp.29;
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_38_93_57_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_38_93_57_else_false:
+        %tmp.30 = "PM";
+        push %tmp.30;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_38_93_57_end:
+        %tmp.31 = phi [%tmp.28 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_38_93_57_begin] [%tmp.29 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_38_93_57_true] [%tmp.30 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_38_93_57_else_false] [%tmp.31 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_38_93_57_end];
+        push %tmp.31;
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_25_93_65_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_25_93_65_else_false:
+        %tmp.32 = "";
+        push %tmp.32;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_25_93_65_end:
+        %tmp.33 = phi [%tmp.25 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_25_93_65_begin] [%tmp.31 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_25_93_65_true] [%tmp.32 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_25_93_65_else_false] [%tmp.33 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_25_93_65_end];
+        lputv %period.3 %tmp.33;
+        symbol [ period %period.3 93 16 22 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 94 12 ]
+        %tmp.34 = lgetv %hourText.2;
+        symbol [ hourText %tmp.34 94 19 27 ];
+        %tmp.35 = ":";
+        %tmp.36 = add %tmp.34 %tmp.35;
+        %tmp.37 = lgetv %minute;
+        symbol [ minute %tmp.37 94 36 42 ];
+        symbol [ format %tmp.38 94 43 49 ];
+        %tmp.38 = getv function %tmp.37 :format;
+        %tmp.39 = "%02d";
+        %tmp.40 = invoke %tmp.37 %tmp.38(%tmp.39);
+        %tmp.41 = add %tmp.36 %tmp.40;
+        %tmp.42 = lgetv %period.3;
+        symbol [ period %tmp.42 94 60 66 ];
+        %tmp.43 = add %tmp.41 %tmp.42;
+        ret %tmp.43;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_91_51_95_8_stop:
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_91_8_95_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_91_8_95_8_if_end:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 97 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_88_149_104_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_88_149_104_4_stop" ]
+        %useTraditional.4 = local;
+        symbol [ useTraditional %useTraditional.4 97 12 26 ];
+        %tmp.44 = lgetv %language;
+        symbol [ language %tmp.44 97 29 37 ];
+        symbol [ DATE_TIME_LANGUAGE_TRADITIONAL %tmp.46 97 41 71 ];
+        %tmp.46 = getv ? :DATE_TIME_LANGUAGE_TRADITIONAL;
+        %tmp.47 = eq %tmp.44 %tmp.46;
+        lputv %useTraditional.4 %tmp.47;
+        symbol [ useTraditional %useTraditional.4 97 12 26 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 98 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_88_149_104_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_88_149_104_4_stop" ]
+        %hourSeparator.5 = local;
+        symbol [ hourSeparator %hourSeparator.5 98 12 25 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_98_28_98_51_begin:
+        %tmp.48 = lgetv %useTraditional.4;
+        symbol [ useTraditional %tmp.48 98 28 42 ];
+        bf %tmp.48 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_98_28_98_51_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_98_28_98_51_true:
+        %tmp.49 = "點";
+        push %tmp.49;
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_98_28_98_51_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_98_28_98_51_else_false:
+        %tmp.50 = "点";
+        push %tmp.50;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_98_28_98_51_end:
+        %tmp.51 = phi [%tmp.48 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_98_28_98_51_begin] [%tmp.49 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_98_28_98_51_true] [%tmp.50 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_98_28_98_51_else_false] [%tmp.51 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_98_28_98_51_end];
+        lputv %hourSeparator.5 %tmp.51;
+        symbol [ hourSeparator %hourSeparator.5 98 12 25 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 99 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_88_149_104_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_88_149_104_4_stop" ]
+        %timeText.6 = local;
+        symbol [ timeText %timeText.6 99 12 20 ];
+        %tmp.52 = self;
+        symbol [ chineseNumber %tmp.53 99 23 36 ];
+        %tmp.53 = getv function %tmp.52 :chineseNumber;
+        %tmp.54 = lgetv %displayHour.1;
+        symbol [ displayHour %tmp.54 99 37 48 ];
+        %tmp.55 = invoke %tmp.52 %tmp.53(%tmp.54);
+        %tmp.56 = lgetv %hourSeparator.5;
+        symbol [ hourSeparator %tmp.56 99 52 65 ];
+        %tmp.57 = add %tmp.55 %tmp.56;
+        %tmp.58 = self;
+        symbol [ chineseNumber %tmp.59 99 68 81 ];
+        %tmp.59 = getv function %tmp.58 :chineseNumber;
+        %tmp.60 = lgetv %minute;
+        symbol [ minute %tmp.60 99 82 88 ];
+        %tmp.61 = invoke %tmp.58 %tmp.59(%tmp.60);
+        %tmp.62 = add %tmp.57 %tmp.61;
+        lputv %timeText.6 %tmp.62;
+        symbol [ timeText %timeText.6 99 12 20 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 100 8 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_100_8_102_8_if_stmt:
+        %tmp.63 = lgetv %use12Hour;
+        symbol [ use12Hour %tmp.63 100 12 21 ];
+        bf %tmp.63 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_100_8_102_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_100_8_102_8_if_true:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_100_23_102_8_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 101 12 ]
+        symbol [ CHINESE_TIME_PREFIXES %tmp.65 101 19 40 ];
+        %tmp.65 = getv ? :CHINESE_TIME_PREFIXES;
+        %tmp.66 = lgetv %hour;
+        symbol [ hour %tmp.66 101 41 45 ];
+        %tmp.67 = 6;
+        %tmp.68 = div %tmp.66 %tmp.67;
+        %tmp.69 = agetv %tmp.65 %tmp.68;
+        %tmp.70 = lgetv %timeText.6;
+        symbol [ timeText %tmp.70 101 53 61 ];
+        %tmp.71 = add %tmp.69 %tmp.70;
+        %tmp.72 = "分";
+        %tmp.73 = add %tmp.71 %tmp.72;
+        ret %tmp.73;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_100_23_102_8_stop:
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_100_8_102_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_100_8_102_8_if_end:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 103 8 ]
+        %tmp.74 = lgetv %timeText.6;
+        symbol [ timeText %tmp.74 103 15 23 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_103_27_103_50_begin:
+        %tmp.75 = lgetv %useTraditional.4;
+        symbol [ useTraditional %tmp.75 103 27 41 ];
+        bf %tmp.75 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_103_27_103_50_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_103_27_103_50_true:
+        %tmp.76 = "時";
+        push %tmp.76;
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_103_27_103_50_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_103_27_103_50_else_false:
+        %tmp.77 = "时";
+        push %tmp.77;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_103_27_103_50_end:
+        %tmp.78 = phi [%tmp.75 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_103_27_103_50_begin] [%tmp.76 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_103_27_103_50_true] [%tmp.77 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_103_27_103_50_else_false] [%tmp.78 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_103_27_103_50_end];
+        %tmp.79 = add %tmp.74 %tmp.78;
+        ret %tmp.79;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_88_149_104_4_stop:
+    }
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 106; @symbol_functiondef = [chineseNumber,106,21,34]; @symbol_param<0> = [value,106,35,40]; @symbol_param<0>_type<0> = [Number,106,44,50]; @symbol_return<0> = [String,106,55,61]; ]
     private
     function chineseNumber(value as Number) as String {
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_67_62_77_4_start:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 68 8 ]
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_68_8_70_8_if_stmt:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_106_62_116_4_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 107 8 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_107_8_109_8_if_stmt:
         %tmp.1 = lgetv %value;
-        symbol [ value %tmp.1 68 12 17 ];
+        symbol [ value %tmp.1 107 12 17 ];
         %tmp.2 = 10;
         %tmp.3 = lt %tmp.1 %tmp.2;
-        bf %tmp.3 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_68_8_70_8_if_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_68_8_70_8_if_true:
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_68_24_70_8_start:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 69 12 ]
-        symbol [ CHINESE_DIGITS %tmp.5 69 19 33 ];
+        bf %tmp.3 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_107_8_109_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_107_8_109_8_if_true:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_107_24_109_8_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 108 12 ]
+        symbol [ CHINESE_DIGITS %tmp.5 108 19 33 ];
         %tmp.5 = getv ? :CHINESE_DIGITS;
         %tmp.6 = lgetv %value;
-        symbol [ value %tmp.6 69 34 39 ];
+        symbol [ value %tmp.6 108 34 39 ];
         %tmp.7 = agetv %tmp.5 %tmp.6;
         ret %tmp.7;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_68_24_70_8_stop:
-        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_68_8_70_8_if_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_68_8_70_8_if_end:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 72 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_67_62_77_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_67_62_77_4_stop" ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_107_24_109_8_stop:
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_107_8_109_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_107_8_109_8_if_end:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 111 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_106_62_116_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_106_62_116_4_stop" ]
         %tens.1 = local;
-        symbol [ tens %tens.1 72 12 16 ];
+        symbol [ tens %tens.1 111 12 16 ];
         %tmp.8 = lgetv %value;
-        symbol [ value %tmp.8 72 19 24 ];
+        symbol [ value %tmp.8 111 19 24 ];
         %tmp.9 = 10;
         %tmp.10 = div %tmp.8 %tmp.9;
         lputv %tens.1 %tmp.10;
-        symbol [ tens %tens.1 72 12 16 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 73 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_67_62_77_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_67_62_77_4_stop" ]
+        symbol [ tens %tens.1 111 12 16 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 112 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_106_62_116_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_106_62_116_4_stop" ]
         %ones.2 = local;
-        symbol [ ones %ones.2 73 12 16 ];
+        symbol [ ones %ones.2 112 12 16 ];
         %tmp.11 = lgetv %value;
-        symbol [ value %tmp.11 73 19 24 ];
+        symbol [ value %tmp.11 112 19 24 ];
         %tmp.12 = 10;
         %tmp.13 = mod %tmp.11 %tmp.12;
         lputv %ones.2 %tmp.13;
-        symbol [ ones %ones.2 73 12 16 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 74 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_67_62_77_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_67_62_77_4_stop" ]
+        symbol [ ones %ones.2 112 12 16 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 113 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_106_62_116_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_106_62_116_4_stop" ]
         %prefix.3 = local;
-        symbol [ prefix %prefix.3 74 12 18 ];
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_74_21_74_57_begin:
+        symbol [ prefix %prefix.3 113 12 18 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_113_21_113_57_begin:
         %tmp.14 = lgetv %tens.1;
-        symbol [ tens %tmp.14 74 21 25 ];
+        symbol [ tens %tmp.14 113 21 25 ];
         %tmp.15 = 1;
         %tmp.16 = eq %tmp.14 %tmp.15;
-        bf %tmp.16 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_74_21_74_57_else_false;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_74_21_74_57_true:
+        bf %tmp.16 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_113_21_113_57_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_113_21_113_57_true:
         %tmp.17 = "";
         push %tmp.17;
-        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_74_21_74_57_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_74_21_74_57_else_false:
-        symbol [ CHINESE_DIGITS %tmp.19 74 38 52 ];
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_113_21_113_57_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_113_21_113_57_else_false:
+        symbol [ CHINESE_DIGITS %tmp.19 113 38 52 ];
         %tmp.19 = getv ? :CHINESE_DIGITS;
         %tmp.20 = lgetv %tens.1;
-        symbol [ tens %tmp.20 74 53 57 ];
+        symbol [ tens %tmp.20 113 53 57 ];
         %tmp.21 = agetv %tmp.19 %tmp.20;
         push %tmp.21;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_74_21_74_57_end:
-        %tmp.22 = phi [%tmp.16 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_74_21_74_57_begin] [%tmp.17 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_74_21_74_57_true] [%tmp.21 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_74_21_74_57_else_false] [%tmp.22 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_74_21_74_57_end];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_113_21_113_57_end:
+        %tmp.22 = phi [%tmp.16 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_113_21_113_57_begin] [%tmp.17 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_113_21_113_57_true] [%tmp.21 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_113_21_113_57_else_false] [%tmp.22 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_113_21_113_57_end];
         lputv %prefix.3 %tmp.22;
-        symbol [ prefix %prefix.3 74 12 18 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 75 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_67_62_77_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_67_62_77_4_stop" ]
+        symbol [ prefix %prefix.3 113 12 18 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 114 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_106_62_116_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_106_62_116_4_stop" ]
         %suffix.4 = local;
-        symbol [ suffix %suffix.4 75 12 18 ];
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_75_21_75_57_begin:
+        symbol [ suffix %suffix.4 114 12 18 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_114_21_114_57_begin:
         %tmp.23 = lgetv %ones.2;
-        symbol [ ones %tmp.23 75 21 25 ];
+        symbol [ ones %tmp.23 114 21 25 ];
         %tmp.24 = 0;
         %tmp.25 = eq %tmp.23 %tmp.24;
-        bf %tmp.25 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_75_21_75_57_else_false;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_75_21_75_57_true:
+        bf %tmp.25 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_114_21_114_57_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_114_21_114_57_true:
         %tmp.26 = "";
         push %tmp.26;
-        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_75_21_75_57_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_75_21_75_57_else_false:
-        symbol [ CHINESE_DIGITS %tmp.28 75 38 52 ];
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_114_21_114_57_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_114_21_114_57_else_false:
+        symbol [ CHINESE_DIGITS %tmp.28 114 38 52 ];
         %tmp.28 = getv ? :CHINESE_DIGITS;
         %tmp.29 = lgetv %ones.2;
-        symbol [ ones %tmp.29 75 53 57 ];
+        symbol [ ones %tmp.29 114 53 57 ];
         %tmp.30 = agetv %tmp.28 %tmp.29;
         push %tmp.30;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_75_21_75_57_end:
-        %tmp.31 = phi [%tmp.25 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_75_21_75_57_begin] [%tmp.26 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_75_21_75_57_true] [%tmp.30 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_75_21_75_57_else_false] [%tmp.31 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_75_21_75_57_end];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_114_21_114_57_end:
+        %tmp.31 = phi [%tmp.25 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_114_21_114_57_begin] [%tmp.26 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_114_21_114_57_true] [%tmp.30 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_114_21_114_57_else_false] [%tmp.31 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_114_21_114_57_end];
         lputv %suffix.4 %tmp.31;
-        symbol [ suffix %suffix.4 75 12 18 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 76 8 ]
+        symbol [ suffix %suffix.4 114 12 18 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 115 8 ]
         %tmp.32 = lgetv %prefix.3;
-        symbol [ prefix %tmp.32 76 15 21 ];
+        symbol [ prefix %tmp.32 115 15 21 ];
         %tmp.33 = "十";
         %tmp.34 = add %tmp.32 %tmp.33;
         %tmp.35 = lgetv %suffix.4;
-        symbol [ suffix %tmp.35 76 30 36 ];
+        symbol [ suffix %tmp.35 115 30 36 ];
         %tmp.36 = add %tmp.34 %tmp.35;
         ret %tmp.36;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_67_62_77_4_stop:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_106_62_116_4_stop:
     }
-    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 79; @symbol_functiondef = [getLetterColor,79,21,35]; @symbol_return<0> = [Number,79,41,47]; ]
+    [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 118; @symbol_functiondef = [getLetterColor,118,21,35]; @symbol_param<0> = [propertyKey,118,36,47]; @symbol_param<0>_type<0> = [String,118,51,57]; @symbol_return<0> = [Number,118,62,68]; ]
     private
-    function getLetterColor() as Number {
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_48_94_4_start:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 80 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_48_94_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_48_94_4_stop" ]
+    function getLetterColor(propertyKey as String) as Number {
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_118_69_140_4_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 119 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_118_69_140_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_118_69_140_4_stop" ]
         %value.1 = local;
-        symbol [ value %value.1 80 12 17 ];
-        symbol [ Application %tmp.1 80 20 31 ];
+        symbol [ value %value.1 119 12 17 ];
+        symbol [ Application %tmp.1 119 20 31 ];
         %tmp.1 = getm $.Toybox.Application;
-        symbol [ Properties %tmp.2 80 32 42 ];
+        symbol [ Properties %tmp.2 119 32 42 ];
         %tmp.2 = getv %tmp.1 :Properties;
-        symbol [ getValue %tmp.3 80 43 51 ];
+        symbol [ getValue %tmp.3 119 43 51 ];
         %tmp.3 = getv function %tmp.2 :getValue;
-        %tmp.4 = "LetterColorHex";
+        %tmp.4 = lgetv %propertyKey;
+        symbol [ propertyKey %tmp.4 119 52 63 ];
         %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
         lputv %value.1 %tmp.5;
-        symbol [ value %value.1 80 12 17 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 81 8 ]
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_8_83_8_if_stmt:
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_12_81_60_begin:
+        symbol [ value %value.1 119 12 17 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 120 8 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_120_8_122_8_if_stmt:
         %tmp.6 = lgetv %value.1;
-        symbol [ value %tmp.6 81 14 19 ];
-        symbol [ String %tmp.8 81 31 37 ];
+        symbol [ value %tmp.6 120 14 19 ];
+        symbol [ String %tmp.8 120 31 37 ];
         %tmp.8 = getv ? :String;
         %tmp.9 = isa %tmp.6 %tmp.8;
         %tmp.10 = not %tmp.9;
-        bt %tmp.10 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_8_83_8_if_true;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_42_81_60_false:
-        %tmp.11 = lgetv %value.1;
-        symbol [ value %tmp.11 81 42 47 ];
-        %tmp.12 = as %tmp.11 { (String) };
-        symbol [ length %tmp.13 81 48 54 ];
-        %tmp.13 = getv function %tmp.12 :length;
-        %tmp.14 = invoke %tmp.12 %tmp.13();
-        %tmp.15 = 6;
-        %tmp.16 = ne %tmp.14 %tmp.15;
-        push %tmp.16;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_42_81_60_end:
-        %tmp.17 = phi [%tmp.10 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_12_81_60_begin] [%tmp.16 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_42_81_60_false] [%tmp.17 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_42_81_60_end];
-        bf %tmp.17 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_8_83_8_if_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_8_83_8_if_true:
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_63_83_8_start:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 82 12 ]
-        symbol [ DEFAULT_LETTER_COLOR %tmp.19 82 19 39 ];
-        %tmp.19 = getv ? :DEFAULT_LETTER_COLOR;
-        ret %tmp.19;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_63_83_8_stop:
-        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_8_83_8_if_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_81_8_83_8_if_end:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 85 8 ]
-        for @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_test @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_incr @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_init:
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_begin" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_end" ]
-        %i.2 = local;
-        symbol [ i %i.2 85 17 18 ];
+        bf %tmp.10 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_120_8_122_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_120_8_122_8_if_true:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_120_40_122_8_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 121 12 ]
+        symbol [ DEFAULT_LETTER_COLOR %tmp.12 121 19 39 ];
+        %tmp.12 = getv ? :DEFAULT_LETTER_COLOR;
+        ret %tmp.12;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_120_40_122_8_stop:
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_120_8_122_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_120_8_122_8_if_end:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 124 8 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_8_126_8_if_stmt:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_12_124_67_begin:
+        %tmp.13 = lgetv %value.1;
+        symbol [ value %tmp.13 124 12 17 ];
+        symbol [ length %tmp.14 124 18 24 ];
+        %tmp.14 = getv function %tmp.13 :length;
+        %tmp.15 = invoke %tmp.13 %tmp.14();
+        %tmp.16 = 7;
+        %tmp.17 = eq %tmp.15 %tmp.16;
+        bf %tmp.17 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_8_126_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_35_124_67_true:
+        %tmp.18 = lgetv %value.1;
+        symbol [ value %tmp.18 124 35 40 ];
+        symbol [ substring %tmp.19 124 41 50 ];
+        %tmp.19 = getv function %tmp.18 :substring;
         %tmp.20 = 0;
-        lputv %i.2 %tmp.20;
-        symbol [ i %i.2 85 17 18 ];
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_test:
-        %tmp.21 = lgetv %i.2;
-        symbol [ i %tmp.21 85 24 25 ];
-        %tmp.22 = 6;
-        %tmp.23 = lt %tmp.21 %tmp.22;
-        bf %tmp.23 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_begin:
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_39_90_8_start:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 86 12 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_39_90_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_39_90_8_stop" ]
-        %digit.3 = local;
-        symbol [ digit %digit.3 86 16 21 ];
-        %tmp.24 = lgetv %value.1;
-        symbol [ value %tmp.24 86 24 29 ];
-        symbol [ substring %tmp.25 86 30 39 ];
-        %tmp.25 = getv function %tmp.24 :substring;
-        %tmp.26 = lgetv %i.2;
-        symbol [ i %tmp.26 86 40 41 ];
-        %tmp.27 = lgetv %i.2;
-        symbol [ i %tmp.27 86 43 44 ];
-        %tmp.28 = 1;
-        %tmp.29 = add %tmp.27 %tmp.28;
-        %tmp.30 = invoke %tmp.24 %tmp.25(%tmp.26, %tmp.29);
-        %tmp.31 = as %tmp.30 String;
-        symbol [ String %tmp.31 86 53 59 ];
-        lputv %digit.3 %tmp.31;
-        symbol [ digit %digit.3 86 16 21 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 87 12 ]
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_87_12_89_12_if_stmt:
-        %tmp.32 = "0123456789abcdefABCDEF";
-        symbol [ find %tmp.33 87 41 45 ];
-        %tmp.33 = getv function %tmp.32 :find;
-        %tmp.34 = lgetv %digit.3;
-        symbol [ digit %tmp.34 87 46 51 ];
-        %tmp.35 = invoke %tmp.32 %tmp.33(%tmp.34);
-        %tmp.36 = null;
-        %tmp.37 = eq %tmp.35 %tmp.36;
-        bf %tmp.37 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_87_12_89_12_if_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_87_12_89_12_if_true:
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_87_62_89_12_start:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 88 16 ]
-        symbol [ DEFAULT_LETTER_COLOR %tmp.39 88 23 43 ];
+        %tmp.21 = 1;
+        %tmp.22 = invoke %tmp.18 %tmp.19(%tmp.20, %tmp.21);
+        symbol [ equals %tmp.23 124 57 63 ];
+        %tmp.23 = getv function %tmp.22 :equals;
+        %tmp.24 = "#";
+        %tmp.25 = invoke %tmp.22 %tmp.23(%tmp.24);
+        push %tmp.25;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_35_124_67_end:
+        %tmp.26 = phi [%tmp.17 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_12_124_67_begin] [%tmp.25 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_35_124_67_true] [%tmp.26 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_35_124_67_end];
+        bf %tmp.26 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_8_126_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_8_126_8_if_true:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_70_126_8_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 125 12 ]
+        %tmp.27 = lgetv %value.1;
+        symbol [ value %tmp.27 125 20 25 ];
+        symbol [ substring %tmp.28 125 26 35 ];
+        %tmp.28 = getv function %tmp.27 :substring;
+        %tmp.29 = 1;
+        %tmp.30 = 7;
+        %tmp.31 = invoke %tmp.27 %tmp.28(%tmp.29, %tmp.30);
+        %tmp.32 = as %tmp.31 String;
+        symbol [ String %tmp.32 125 45 51 ];
+        lputv %value.1 %tmp.32;
+        symbol [ value %value.1 125 12 17 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_70_126_8_stop:
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_8_126_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_124_8_126_8_if_end:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 127 8 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_127_8_129_8_if_stmt:
+        %tmp.33 = lgetv %value.1;
+        symbol [ value %tmp.33 127 12 17 ];
+        symbol [ length %tmp.34 127 18 24 ];
+        %tmp.34 = getv function %tmp.33 :length;
+        %tmp.35 = invoke %tmp.33 %tmp.34();
+        %tmp.36 = 6;
+        %tmp.37 = ne %tmp.35 %tmp.36;
+        bf %tmp.37 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_127_8_129_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_127_8_129_8_if_true:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_127_33_129_8_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 128 12 ]
+        symbol [ DEFAULT_LETTER_COLOR %tmp.39 128 19 39 ];
         %tmp.39 = getv ? :DEFAULT_LETTER_COLOR;
         ret %tmp.39;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_87_62_89_12_stop:
-        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_87_12_89_12_if_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_87_12_89_12_if_end:
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_39_90_8_stop:
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_incr:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 85 ]
-        %tmp.40 = lgetv %i.2;
-        symbol [ i %tmp.40 85 31 32 ];
-        %tmp.41 = 1;
-        %tmp.42 = add %tmp.40 %tmp.41;
-        lputv %i.2 %tmp.42;
-        symbol [ i %i.2 85 31 32 ];
-        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_test;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_85_8_90_8_for_end:
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 92 8 ]
-        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_48_94_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_48_94_4_stop" ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_127_33_129_8_stop:
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_127_8_129_8_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_127_8_129_8_if_end:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 131 8 ]
+        for @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_test @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_incr @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_init:
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_begin" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_end" ]
+        %i.2 = local;
+        symbol [ i %i.2 131 17 18 ];
+        %tmp.40 = 0;
+        lputv %i.2 %tmp.40;
+        symbol [ i %i.2 131 17 18 ];
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_test:
+        %tmp.41 = lgetv %i.2;
+        symbol [ i %tmp.41 131 24 25 ];
+        %tmp.42 = 6;
+        %tmp.43 = lt %tmp.41 %tmp.42;
+        bf %tmp.43 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_begin:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_39_136_8_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 132 12 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_39_136_8_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_39_136_8_stop" ]
+        %digit.3 = local;
+        symbol [ digit %digit.3 132 16 21 ];
+        %tmp.44 = lgetv %value.1;
+        symbol [ value %tmp.44 132 24 29 ];
+        symbol [ substring %tmp.45 132 30 39 ];
+        %tmp.45 = getv function %tmp.44 :substring;
+        %tmp.46 = lgetv %i.2;
+        symbol [ i %tmp.46 132 40 41 ];
+        %tmp.47 = lgetv %i.2;
+        symbol [ i %tmp.47 132 43 44 ];
+        %tmp.48 = 1;
+        %tmp.49 = add %tmp.47 %tmp.48;
+        %tmp.50 = invoke %tmp.44 %tmp.45(%tmp.46, %tmp.49);
+        %tmp.51 = as %tmp.50 String;
+        symbol [ String %tmp.51 132 53 59 ];
+        lputv %digit.3 %tmp.51;
+        symbol [ digit %digit.3 132 16 21 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 133 12 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_133_12_135_12_if_stmt:
+        %tmp.52 = "0123456789abcdefABCDEF";
+        symbol [ find %tmp.53 133 41 45 ];
+        %tmp.53 = getv function %tmp.52 :find;
+        %tmp.54 = lgetv %digit.3;
+        symbol [ digit %tmp.54 133 46 51 ];
+        %tmp.55 = invoke %tmp.52 %tmp.53(%tmp.54);
+        %tmp.56 = null;
+        %tmp.57 = eq %tmp.55 %tmp.56;
+        bf %tmp.57 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_133_12_135_12_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_133_12_135_12_if_true:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_133_62_135_12_start:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 134 16 ]
+        symbol [ DEFAULT_LETTER_COLOR %tmp.59 134 23 43 ];
+        %tmp.59 = getv ? :DEFAULT_LETTER_COLOR;
+        ret %tmp.59;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_133_62_135_12_stop:
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_133_12_135_12_if_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_133_12_135_12_if_end:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_39_136_8_stop:
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_incr:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 131 ]
+        %tmp.60 = lgetv %i.2;
+        symbol [ i %tmp.60 131 31 32 ];
+        %tmp.61 = 1;
+        %tmp.62 = add %tmp.60 %tmp.61;
+        lputv %i.2 %tmp.62;
+        symbol [ i %i.2 131 31 32 ];
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_test;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_131_8_136_8_for_end:
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 138 8 ]
+        [ "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_118_69_140_4_start" "_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_118_69_140_4_stop" ]
         %color.4 = local;
-        symbol [ color %color.4 92 12 17 ];
-        %tmp.43 = lgetv %value.1;
-        symbol [ value %tmp.43 92 20 25 ];
-        symbol [ toNumberWithBase %tmp.44 92 26 42 ];
-        %tmp.44 = getv function %tmp.43 :toNumberWithBase;
-        %tmp.45 = 16;
-        %tmp.46 = invoke %tmp.43 %tmp.44(%tmp.45);
-        lputv %color.4 %tmp.46;
-        symbol [ color %color.4 92 12 17 ];
-[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 93 8 ]
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_15_93_39_begin:
-        %tmp.47 = lgetv %color.4;
-        symbol [ color %tmp.47 93 15 20 ];
-        %tmp.48 = null;
-        %tmp.49 = ne %tmp.47 %tmp.48;
-        bf %tmp.49 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_15_93_39_else_false;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_15_93_39_true:
-        %tmp.50 = lgetv %color.4;
-        symbol [ color %tmp.50 93 31 36 ];
-        %tmp.51 = as %tmp.50 { (!Null) };
-        push %tmp.51;
-        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_15_93_39_end;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_15_93_39_else_false:
-        symbol [ DEFAULT_LETTER_COLOR %tmp.53 93 39 59 ];
-        %tmp.53 = getv ? :DEFAULT_LETTER_COLOR;
-        push %tmp.53;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_15_93_39_end:
-        %tmp.54 = phi [%tmp.49 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_15_93_39_begin] [%tmp.51 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_15_93_39_true] [%tmp.53 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_15_93_39_else_false] [%tmp.54 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_93_15_93_39_end];
-        ret %tmp.54;
-_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_79_48_94_4_stop:
+        symbol [ color %color.4 138 12 17 ];
+        %tmp.63 = lgetv %value.1;
+        symbol [ value %tmp.63 138 20 25 ];
+        symbol [ toNumberWithBase %tmp.64 138 26 42 ];
+        %tmp.64 = getv function %tmp.63 :toNumberWithBase;
+        %tmp.65 = 16;
+        %tmp.66 = invoke %tmp.63 %tmp.64(%tmp.65);
+        lputv %color.4 %tmp.66;
+        symbol [ color %color.4 138 12 17 ];
+[ "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" 139 8 ]
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_139_15_139_39_begin:
+        %tmp.67 = lgetv %color.4;
+        symbol [ color %tmp.67 139 15 20 ];
+        %tmp.68 = null;
+        %tmp.69 = ne %tmp.67 %tmp.68;
+        bf %tmp.69 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_139_15_139_39_else_false;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_139_15_139_39_true:
+        %tmp.70 = lgetv %color.4;
+        symbol [ color %tmp.70 139 31 36 ];
+        %tmp.71 = as %tmp.70 { (!Null) };
+        push %tmp.71;
+        goto @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_139_15_139_39_end;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_139_15_139_39_else_false:
+        symbol [ DEFAULT_LETTER_COLOR %tmp.73 139 39 59 ];
+        %tmp.73 = getv ? :DEFAULT_LETTER_COLOR;
+        push %tmp.73;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_139_15_139_39_end:
+        %tmp.74 = phi [%tmp.69 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_139_15_139_39_begin] [%tmp.71 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_139_15_139_39_true] [%tmp.73 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_139_15_139_39_else_false] [%tmp.74 @_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_139_15_139_39_end];
+        ret %tmp.74;
+_Users_hong_Documents_PERSONAL_shichen_garmin_watch_face_source_ShiChenView_mc_118_69_140_4_stop:
     }
 }
 [ @file = "/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc"; @line = 1; ]

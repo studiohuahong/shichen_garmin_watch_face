@@ -6,104 +6,139 @@
         <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="1" lineNum="32" parent="globals" pc="268435470" symbol="getApp"/>
         <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="2" lineNum="9" parent="globals/ShiChenView" pc="268435481" symbol="&lt;init&gt;"/>
         <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="3" lineNum="4" parent="globals/Background" pc="268435493" symbol="&lt;init&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/bin/gen/006-B4257-00/source/Rez.mcgen" id="4" lineNum="7" parent="globals/Rez" pc="268435505" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/bin/gen/006-B4258-00/source/Rez.mcgen" id="4" lineNum="7" parent="globals/Rez" pc="268435505" symbol="&lt;init&gt;"/>
         <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="5" lineNum="5" parent="globals/ShiChenApp" pc="268435525" symbol="&lt;init&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="6" lineNum="24" parent="globals/ShiChenView" pc="268435537" symbol="onLayout"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="6" lineNum="25" parent="globals/ShiChenView" pc="268435539" symbol="onLayout"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="6" lineNum="26" parent="globals/ShiChenView" pc="268435572" symbol="onLayout"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="6" lineNum="27" parent="globals/ShiChenView" pc="268435610" symbol="onLayout"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="67" parent="globals/ShiChenView" pc="268435649" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="68" parent="globals/ShiChenView" pc="268435652" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="69" parent="globals/ShiChenView" pc="268435660" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="72" parent="globals/ShiChenView" pc="268435672" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="73" parent="globals/ShiChenView" pc="268435679" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="74" parent="globals/ShiChenView" pc="268435686" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="75" parent="globals/ShiChenView" pc="268435712" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="76" parent="globals/ShiChenView" pc="268435737" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="8" lineNum="20" parent="globals/ShiChenView" pc="268435749" symbol="initialize"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="8" lineNum="21" parent="globals/ShiChenView" pc="268435751" symbol="initialize"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="30" parent="globals/ShiChenView" pc="268435764" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="31" parent="globals/ShiChenView" pc="268435767" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="33" parent="globals/ShiChenView" pc="268435787" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="35" parent="globals/ShiChenView" pc="268435799" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="36" parent="globals/ShiChenView" pc="268435813" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="37" parent="globals/ShiChenView" pc="268435838" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="38" parent="globals/ShiChenView" pc="268435854" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="40" parent="globals/ShiChenView" pc="268435871" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="41" parent="globals/ShiChenView" pc="268435878" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="42" parent="globals/ShiChenView" pc="268435891" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="43" parent="globals/ShiChenView" pc="268435903" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="44" parent="globals/ShiChenView" pc="268435915" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="45" parent="globals/ShiChenView" pc="268435936" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="46" parent="globals/ShiChenView" pc="268435941" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="48" parent="globals/ShiChenView" pc="268435950" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="49" parent="globals/ShiChenView" pc="268435964" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="50" parent="globals/ShiChenView" pc="268435971" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="51" parent="globals/ShiChenView" pc="268435981" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="52" parent="globals/ShiChenView" pc="268435991" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="53" parent="globals/ShiChenView" pc="268436009" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="54" parent="globals/ShiChenView" pc="268436029" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="56" parent="globals/ShiChenView" pc="268436049" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="57" parent="globals/ShiChenView" pc="268436054" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="58" parent="globals/ShiChenView" pc="268436079" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="59" parent="globals/ShiChenView" pc="268436122" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="60" parent="globals/ShiChenView" pc="268436165" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="61" parent="globals/ShiChenView" pc="268436172" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="62" parent="globals/ShiChenView" pc="268436184" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="63" parent="globals/ShiChenView" pc="268436219" symbol="onUpdate"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="79" parent="globals/ShiChenView" pc="268436251" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="80" parent="globals/ShiChenView" pc="268436254" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="81" parent="globals/ShiChenView" pc="268436273" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="82" parent="globals/ShiChenView" pc="268436303" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="85" parent="globals/ShiChenView" pc="268436312" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="86" parent="globals/ShiChenView" pc="268436323" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="87" parent="globals/ShiChenView" pc="268436341" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="88" parent="globals/ShiChenView" pc="268436360" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="92" parent="globals/ShiChenView" pc="268436379" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="93" parent="globals/ShiChenView" pc="268436392" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="11" lineNum="6" parent="globals/Background" pc="268436409" symbol="initialize"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="11" lineNum="7" parent="globals/Background" pc="268436412" symbol="initialize"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="11" lineNum="11" parent="globals/Background" pc="268436430" symbol="initialize"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="12" lineNum="14" parent="globals/Background" pc="268436447" symbol="draw"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="12" lineNum="15" parent="globals/Background" pc="268436449" symbol="draw"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="12" lineNum="16" parent="globals/Background" pc="268436462" symbol="draw"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="13" lineNum="12" parent="globals/ShiChenApp" pc="268436471" symbol="onStart"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="14" lineNum="25" parent="globals/ShiChenApp" pc="268436474" symbol="onSettingsChanged"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="14" lineNum="26" parent="globals/ShiChenApp" pc="268436476" symbol="onSettingsChanged"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="15" lineNum="20" parent="globals/ShiChenApp" pc="268436488" symbol="getInitialView"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="15" lineNum="21" parent="globals/ShiChenApp" pc="268436490" symbol="getInitialView"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="16" lineNum="7" parent="globals/ShiChenApp" pc="268436516" symbol="initialize"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="16" lineNum="8" parent="globals/ShiChenApp" pc="268436518" symbol="initialize"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="17" lineNum="16" parent="globals/ShiChenApp" pc="268436531" symbol="onStop"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/bin/gen/006-B4257-00/source/Rez.mcgen" id="18" lineNum="18" parent="globals/Rez/Layouts" pc="268436534" symbol="WatchFace"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/bin/gen/006-B4257-00/source/Rez.mcgen" id="18" lineNum="19" parent="globals/Rez/Layouts" pc="268436545" symbol="WatchFace"/>
-        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/bin/gen/006-B4257-00/source/Rez.mcgen" id="18" lineNum="21" parent="globals/Rez/Layouts" pc="268436569" symbol="WatchFace"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="6" lineNum="30" parent="globals/ShiChenView" pc="268435537" symbol="onLayout"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="6" lineNum="31" parent="globals/ShiChenView" pc="268435539" symbol="onLayout"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="6" lineNum="32" parent="globals/ShiChenView" pc="268435572" symbol="onLayout"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="6" lineNum="33" parent="globals/ShiChenView" pc="268435610" symbol="onLayout"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="106" parent="globals/ShiChenView" pc="268435649" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="107" parent="globals/ShiChenView" pc="268435652" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="108" parent="globals/ShiChenView" pc="268435660" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="111" parent="globals/ShiChenView" pc="268435672" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="112" parent="globals/ShiChenView" pc="268435679" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="113" parent="globals/ShiChenView" pc="268435686" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="114" parent="globals/ShiChenView" pc="268435712" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="7" lineNum="115" parent="globals/ShiChenView" pc="268435737" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="8" lineNum="26" parent="globals/ShiChenView" pc="268435749" symbol="initialize"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="8" lineNum="27" parent="globals/ShiChenView" pc="268435751" symbol="initialize"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="36" parent="globals/ShiChenView" pc="268435764" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="37" parent="globals/ShiChenView" pc="268435767" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="39" parent="globals/ShiChenView" pc="268435787" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="41" parent="globals/ShiChenView" pc="268435799" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="42" parent="globals/ShiChenView" pc="268435813" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="43" parent="globals/ShiChenView" pc="268435838" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="44" parent="globals/ShiChenView" pc="268435854" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="46" parent="globals/ShiChenView" pc="268435871" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="47" parent="globals/ShiChenView" pc="268435878" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="48" parent="globals/ShiChenView" pc="268435891" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="49" parent="globals/ShiChenView" pc="268435903" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="50" parent="globals/ShiChenView" pc="268435915" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="51" parent="globals/ShiChenView" pc="268435936" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="52" parent="globals/ShiChenView" pc="268435941" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="54" parent="globals/ShiChenView" pc="268435950" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="55" parent="globals/ShiChenView" pc="268435965" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="56" parent="globals/ShiChenView" pc="268435972" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="57" parent="globals/ShiChenView" pc="268435982" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="58" parent="globals/ShiChenView" pc="268435992" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="59" parent="globals/ShiChenView" pc="268436017" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="60" parent="globals/ShiChenView" pc="268436040" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="62" parent="globals/ShiChenView" pc="268436063" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="63" parent="globals/ShiChenView" pc="268436068" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="64" parent="globals/ShiChenView" pc="268436093" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="65" parent="globals/ShiChenView" pc="268436101" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="66" parent="globals/ShiChenView" pc="268436120" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="67" parent="globals/ShiChenView" pc="268436127" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="70" parent="globals/ShiChenView" pc="268436149" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="71" parent="globals/ShiChenView" pc="268436154" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="72" parent="globals/ShiChenView" pc="268436196" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="74" parent="globals/ShiChenView" pc="268436202" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="75" parent="globals/ShiChenView" pc="268436241" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="77" parent="globals/ShiChenView" pc="268436248" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="78" parent="globals/ShiChenView" pc="268436274" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="79" parent="globals/ShiChenView" pc="268436286" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="80" parent="globals/ShiChenView" pc="268436299" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="81" parent="globals/ShiChenView" pc="268436321" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="82" parent="globals/ShiChenView" pc="268436333" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="83" parent="globals/ShiChenView" pc="268436358" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="9" lineNum="84" parent="globals/ShiChenView" pc="268436378" symbol="onUpdate"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="88" parent="globals/ShiChenView" pc="268436402" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="90" parent="globals/ShiChenView" pc="268436405" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="91" parent="globals/ShiChenView" pc="268436428" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="92" parent="globals/ShiChenView" pc="268436436" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="93" parent="globals/ShiChenView" pc="268436474" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="94" parent="globals/ShiChenView" pc="268436510" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="97" parent="globals/ShiChenView" pc="268436540" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="98" parent="globals/ShiChenView" pc="268436547" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="99" parent="globals/ShiChenView" pc="268436567" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="100" parent="globals/ShiChenView" pc="268436593" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="101" parent="globals/ShiChenView" pc="268436598" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="10" lineNum="103" parent="globals/ShiChenView" pc="268436622" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="118" parent="globals/ShiChenView" pc="268436644" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="119" parent="globals/ShiChenView" pc="268436647" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="120" parent="globals/ShiChenView" pc="268436663" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="121" parent="globals/ShiChenView" pc="268436679" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="124" parent="globals/ShiChenView" pc="268436688" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="125" parent="globals/ShiChenView" pc="268436729" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="127" parent="globals/ShiChenView" pc="268436747" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="128" parent="globals/ShiChenView" pc="268436760" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="131" parent="globals/ShiChenView" pc="268436769" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="132" parent="globals/ShiChenView" pc="268436780" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="133" parent="globals/ShiChenView" pc="268436798" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="134" parent="globals/ShiChenView" pc="268436817" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="138" parent="globals/ShiChenView" pc="268436836" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenView.mc" id="11" lineNum="139" parent="globals/ShiChenView" pc="268436849" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="12" lineNum="6" parent="globals/Background" pc="268436866" symbol="initialize"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="12" lineNum="7" parent="globals/Background" pc="268436869" symbol="initialize"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="12" lineNum="11" parent="globals/Background" pc="268436887" symbol="initialize"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="13" lineNum="14" parent="globals/Background" pc="268436904" symbol="draw"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="13" lineNum="15" parent="globals/Background" pc="268436906" symbol="draw"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenBackground.mc" id="13" lineNum="16" parent="globals/Background" pc="268436919" symbol="draw"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="14" lineNum="12" parent="globals/ShiChenApp" pc="268436928" symbol="onStart"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="15" lineNum="25" parent="globals/ShiChenApp" pc="268436931" symbol="onSettingsChanged"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="15" lineNum="26" parent="globals/ShiChenApp" pc="268436933" symbol="onSettingsChanged"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="16" lineNum="20" parent="globals/ShiChenApp" pc="268436945" symbol="getInitialView"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="16" lineNum="21" parent="globals/ShiChenApp" pc="268436947" symbol="getInitialView"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="17" lineNum="7" parent="globals/ShiChenApp" pc="268436973" symbol="initialize"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="17" lineNum="8" parent="globals/ShiChenApp" pc="268436975" symbol="initialize"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/source/ShiChenApp.mc" id="18" lineNum="16" parent="globals/ShiChenApp" pc="268436988" symbol="onStop"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/bin/gen/006-B4258-00/source/Rez.mcgen" id="19" lineNum="18" parent="globals/Rez/Layouts" pc="268436991" symbol="WatchFace"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/bin/gen/006-B4258-00/source/Rez.mcgen" id="19" lineNum="19" parent="globals/Rez/Layouts" pc="268437002" symbol="WatchFace"/>
+        <entry filename="/Users/hong/Documents/PERSONAL/shichen_garmin_watch_face/bin/gen/006-B4258-00/source/Rez.mcgen" id="19" lineNum="21" parent="globals/Rez/Layouts" pc="268437026" symbol="WatchFace"/>
     </pcToLineNum>
     <symbolTable>
-        <entry field="true" id="15" symbol="&lt;globals/ShiChenView/&lt;&gt;timeFont&gt;"/>
+        <entry field="true" id="17" symbol="&lt;globals/ShiChenView/&lt;&gt;timeFont&gt;"/>
         <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry field="true" id="30" symbol="TimeFormat12Hour"/>
         <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
-        <entry field="true" id="21" symbol="LetterColorHexTitle"/>
-        <entry id="14" method="true" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
+        <entry id="16" method="true" symbol="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;"/>
         <entry id="8389683" method="true" symbol="onSettingsChanged"/>
-        <entry field="true" id="18" symbol="ShiChenDateTime"/>
-        <entry field="true" id="19" symbol="ShiChenTime"/>
+        <entry field="true" id="20" symbol="ShiChenDateTime"/>
+        <entry field="true" id="21" symbol="ShiChenTime"/>
         <entry id="8388924" module="true" symbol="Gregorian"/>
         <entry field="true" id="8388611" module="true" symbol="Toybox"/>
-        <entry field="true" id="20" symbol="AppName"/>
+        <entry field="true" id="24" symbol="DateTimeLanguageNumber"/>
+        <entry field="true" id="25" symbol="DateTimeLanguageSimplified"/>
+        <entry field="true" id="22" symbol="AppName"/>
         <entry id="6" module="true" symbol="globals/Rez/Strings"/>
-        <entry field="true" id="22" symbol="ShowDateTimeTitle"/>
+        <entry field="true" id="29" symbol="ShowDateTimeTitle"/>
         <entry id="8388772" module="true" object="true" symbol="Fonts"/>
+        <entry field="true" id="27" symbol="DateTimeLanguageTraditional"/>
         <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry field="true" id="32" symbol="TimeFormatTitle"/>
+        <entry id="15" method="true" symbol="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;"/>
         <entry id="2" module="true" symbol="globals/Rez"/>
-        <entry field="true" id="13" symbol="&lt;globals/ShiChenView/&lt;&gt;dateTimeFont&gt;"/>
+        <entry field="true" id="28" symbol="MainLetterColorHexTitle"/>
+        <entry field="true" id="14" symbol="&lt;globals/ShiChenView/&lt;&gt;dateTimeFont&gt;"/>
         <entry id="8389124" method="true" symbol="onUpdate"/>
         <entry id="8389375" method="true" object="true" symbol="WatchFace"/>
-        <entry id="12" method="true" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
+        <entry id="13" method="true" symbol="&lt;globals/ShiChenView/&lt;&gt;chineseNumber&gt;"/>
         <entry id="9" symbol="&lt;globals/ShiChenView/&lt;&gt;BRANCHES&gt;"/>
         <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry field="true" id="26" symbol="DateTimeLanguageTitle"/>
         <entry id="8389275" method="true" symbol="getApp"/>
         <entry id="5" module="true" symbol="globals/Rez/Layouts"/>
+        <entry id="11" symbol="&lt;globals/ShiChenView/&lt;&gt;CHINESE_TIME_PREFIXES&gt;"/>
         <entry id="8389122" method="true" symbol="onLayout"/>
         <entry field="true" id="8389063" symbol="identifier"/>
         <entry id="8" object="true" symbol="ShiChenView"/>
@@ -114,7 +149,7 @@
         <entry id="8388769" module="true" object="true" symbol="Rez"/>
         <entry id="8388640" module="true" symbol="Lang"/>
         <entry id="8389068" method="true" symbol="draw"/>
-        <entry field="true" id="17" symbol="LauncherIcon"/>
+        <entry field="true" id="19" symbol="LauncherIcon"/>
         <entry id="8388610" symbol="statics"/>
         <entry id="8389350" module="true" symbol="globals"/>
         <entry id="8388770" module="true" object="true" symbol="Strings"/>
@@ -123,9 +158,11 @@
         <entry id="8389279" method="true" symbol="onStart"/>
         <entry id="8389280" method="true" symbol="getInitialView"/>
         <entry id="8389281" method="true" symbol="onStop"/>
-        <entry id="11" symbol="&lt;globals/ShiChenView/&lt;&gt;QUARTERS&gt;"/>
+        <entry id="12" symbol="&lt;globals/ShiChenView/&lt;&gt;QUARTERS&gt;"/>
+        <entry field="true" id="23" symbol="DateTimeColorTitle"/>
         <entry id="7" object="true" symbol="ShiChenApp"/>
-        <entry id="16" module="true" symbol="Layouts"/>
+        <entry id="18" module="true" symbol="Layouts"/>
+        <entry field="true" id="31" symbol="TimeFormat24Hour"/>
         <entry id="4" module="true" symbol="globals/Rez/Fonts"/>
         <entry id="8388635" module="true" symbol="Application"/>
     </symbolTable>
@@ -136,54 +173,80 @@
         <entry endPc="268435748" name="ones" stackId="3" startPc="268435652"/>
         <entry endPc="268435748" name="prefix" stackId="4" startPc="268435652"/>
         <entry endPc="268435748" name="suffix" stackId="5" startPc="268435652"/>
-        <entry arg="true" endPc="268436250" name="dc" stackId="1" startPc="268435764"/>
-        <entry endPc="268436249" name="clockTime" stackId="2" startPc="268435767"/>
-        <entry endPc="268436249" name="hour" stackId="3" startPc="268435767"/>
-        <entry endPc="268436249" name="half" stackId="4" startPc="268435767"/>
-        <entry endPc="268436249" name="hourRow" stackId="5" startPc="268435767"/>
-        <entry endPc="268436249" name="quarterRow" stackId="6" startPc="268435767"/>
-        <entry endPc="268436249" name="font" stackId="7" startPc="268435767"/>
-        <entry endPc="268436249" name="rowHeight" stackId="8" startPc="268435767"/>
-        <entry endPc="268436249" name="centerX" stackId="9" startPc="268435767"/>
-        <entry endPc="268436249" name="centerY" stackId="10" startPc="268435767"/>
-        <entry endPc="268436249" name="showDateTime" stackId="11" startPc="268435767"/>
-        <entry endPc="268436249" name="rowGap" stackId="12" startPc="268435767"/>
-        <entry endPc="268436249" name="upperRowShift" stackId="13" startPc="268435767"/>
-        <entry endPc="268436249" name="hourY" stackId="14" startPc="268435767"/>
-        <entry endPc="268436249" name="quarterY" stackId="15" startPc="268435767"/>
-        <entry endPc="268436246" name="date" stackId="16" startPc="268436054"/>
-        <entry endPc="268436246" name="dateText" stackId="17" startPc="268436054"/>
-        <entry endPc="268436246" name="timeText" stackId="18" startPc="268436054"/>
-        <entry endPc="268436246" name="smallFont" stackId="19" startPc="268436054"/>
-        <entry endPc="268436246" name="gap" stackId="20" startPc="268436054"/>
-        <entry endPc="268436408" name="value" stackId="1" startPc="268436254"/>
-        <entry endPc="268436378" name="i" stackId="2" startPc="268436323"/>
-        <entry endPc="268436368" name="digit" stackId="3" startPc="268436323"/>
-        <entry endPc="268436408" name="color" stackId="4" startPc="268436254"/>
-        <entry endPc="268436445" name="dictionary" stackId="1" startPc="268436412"/>
-        <entry arg="true" endPc="268436470" name="dc" stackId="1" startPc="268436447"/>
-        <entry arg="true" endPc="268436578" name="dc" stackId="1" startPc="268436534"/>
-        <entry endPc="268436578" name="rez_cmp_local_custom_drawable_11939594661139614796" stackId="2" startPc="268436545"/>
+        <entry arg="true" endPc="268436401" name="dc" stackId="1" startPc="268435764"/>
+        <entry endPc="268436400" name="clockTime" stackId="2" startPc="268435767"/>
+        <entry endPc="268436400" name="hour" stackId="3" startPc="268435767"/>
+        <entry endPc="268436400" name="half" stackId="4" startPc="268435767"/>
+        <entry endPc="268436400" name="hourRow" stackId="5" startPc="268435767"/>
+        <entry endPc="268436400" name="quarterRow" stackId="6" startPc="268435767"/>
+        <entry endPc="268436400" name="font" stackId="7" startPc="268435767"/>
+        <entry endPc="268436400" name="rowHeight" stackId="8" startPc="268435767"/>
+        <entry endPc="268436400" name="centerX" stackId="9" startPc="268435767"/>
+        <entry endPc="268436400" name="centerY" stackId="10" startPc="268435767"/>
+        <entry endPc="268436400" name="showDateTime" stackId="11" startPc="268435767"/>
+        <entry endPc="268436400" name="rowGap" stackId="12" startPc="268435767"/>
+        <entry endPc="268436400" name="upperRowShift" stackId="13" startPc="268435767"/>
+        <entry endPc="268436400" name="hourY" stackId="14" startPc="268435767"/>
+        <entry endPc="268436400" name="quarterY" stackId="15" startPc="268435767"/>
+        <entry endPc="268436397" name="date" stackId="16" startPc="268436068"/>
+        <entry endPc="268436397" name="month" stackId="17" startPc="268436068"/>
+        <entry endPc="268436397" name="language" stackId="18" startPc="268436068"/>
+        <entry endPc="268436397" name="useNumbers" stackId="19" startPc="268436068"/>
+        <entry endPc="268436397" name="use12Hour" stackId="20" startPc="268436068"/>
+        <entry endPc="268436397" name="dateText" stackId="21" startPc="268436068"/>
+        <entry endPc="268436397" name="smallFont" stackId="22" startPc="268436068"/>
+        <entry endPc="268436397" name="timeText" stackId="23" startPc="268436068"/>
+        <entry endPc="268436397" name="gap" stackId="24" startPc="268436068"/>
+        <entry endPc="268436397" name="dateRise" stackId="25" startPc="268436068"/>
+        <entry endPc="268436397" name="dateY" stackId="26" startPc="268436068"/>
+        <entry endPc="268436397" name="timeY" stackId="27" startPc="268436068"/>
+        <entry arg="true" endPc="268436643" name="hour" stackId="1" startPc="268436402"/>
+        <entry arg="true" endPc="268436643" name="minute" stackId="2" startPc="268436402"/>
+        <entry arg="true" endPc="268436643" name="language" stackId="3" startPc="268436402"/>
+        <entry arg="true" endPc="268436643" name="use12Hour" stackId="4" startPc="268436402"/>
+        <entry endPc="268436643" name="displayHour" stackId="5" startPc="268436405"/>
+        <entry endPc="268436536" name="hourText" stackId="6" startPc="268436436"/>
+        <entry endPc="268436536" name="period" stackId="7" startPc="268436436"/>
+        <entry endPc="268436643" name="useTraditional" stackId="8" startPc="268436405"/>
+        <entry endPc="268436643" name="hourSeparator" stackId="9" startPc="268436405"/>
+        <entry endPc="268436643" name="timeText" stackId="10" startPc="268436405"/>
+        <entry arg="true" endPc="268436865" name="propertyKey" stackId="1" startPc="268436644"/>
+        <entry endPc="268436865" name="value" stackId="2" startPc="268436647"/>
+        <entry endPc="268436835" name="i" stackId="3" startPc="268436780"/>
+        <entry endPc="268436825" name="digit" stackId="4" startPc="268436780"/>
+        <entry endPc="268436865" name="color" stackId="5" startPc="268436647"/>
+        <entry endPc="268436902" name="dictionary" stackId="1" startPc="268436869"/>
+        <entry arg="true" endPc="268436927" name="dc" stackId="1" startPc="268436904"/>
+        <entry arg="true" endPc="268437035" name="dc" stackId="1" startPc="268436991"/>
+        <entry endPc="268437035" name="rez_cmp_local_custom_drawable_11939594661139614796" stackId="2" startPc="268437002"/>
     </localVars>
-    <deviceInfo deviceVersion="3d0fb192a2cf01699aefd0f384af3f527e5885bd" partNumber="006-B4257-00"/>
+    <deviceInfo deviceVersion="3d0fb192a2cf01699aefd0f384af3f527e5885bd" partNumber="006-B4258-00"/>
     <annotations>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="DateTimeColorTitle"/>
         <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
-        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="LetterColorHexTitle"/>
         <annotationEntry annotation="initialized" class="Fonts" module="globals/Rez" symbol="ShiChenDateTime"/>
         <annotationEntry annotation="initialized" class="Fonts" module="globals/Rez" symbol="ShiChenTime"/>
-        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="ShowDateTimeTitle"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="TimeFormatTitle"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="TimeFormat24Hour"/>
         <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="ShowDateTimeTitle"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="TimeFormat12Hour"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="MainLetterColorHexTitle"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="DateTimeLanguageTraditional"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="DateTimeLanguageNumber"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="DateTimeLanguageTitle"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="DateTimeLanguageSimplified"/>
     </annotations>
     <dataEntryOffsetMappings>
         <dataEntry label="globals" offset="67" parentId="" symbolId="globals" type="module"/>
         <dataEntry label="globals/ShiChenView" offset="143" parentId="globals" symbolId="ShiChenView" type="class"/>
-        <dataEntry label="globals/Background" offset="268" parentId="globals" symbolId="Background" type="class"/>
-        <dataEntry label="globals/Rez" offset="321" parentId="globals" symbolId="Rez" type="module"/>
-        <dataEntry label="globals/ShiChenApp" offset="383" parentId="globals" symbolId="ShiChenApp" type="class"/>
-        <dataEntry label="globals/Rez/Drawables" offset="463" parentId="Rez" symbolId="Drawables" type="module"/>
-        <dataEntry label="globals/Rez/Layouts" offset="498" parentId="Rez" symbolId="Layouts" type="module"/>
-        <dataEntry label="globals/Rez/Fonts" offset="533" parentId="Rez" symbolId="Fonts" type="module"/>
-        <dataEntry label="globals/Rez/Strings" offset="577" parentId="Rez" symbolId="Strings" type="module"/>
+        <dataEntry label="globals/Background" offset="286" parentId="globals" symbolId="Background" type="class"/>
+        <dataEntry label="globals/Rez" offset="339" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/ShiChenApp" offset="401" parentId="globals" symbolId="ShiChenApp" type="class"/>
+        <dataEntry label="globals/Rez/Drawables" offset="481" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Layouts" offset="516" parentId="Rez" symbolId="Layouts" type="module"/>
+        <dataEntry label="globals/Rez/Fonts" offset="551" parentId="Rez" symbolId="Fonts" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="595" parentId="Rez" symbolId="Strings" type="module"/>
     </dataEntryOffsetMappings>
     <functions>
         <functionEntry accessMode="public" endPc="268435480" name="getApp" startPc="268435460">
@@ -212,17 +275,25 @@
         <functionEntry accessMode="public" endPc="268435763" name="initialize" parent="ShiChenView" startPc="268435749">
             <documentation/>
         </functionEntry>
-        <functionEntry accessMode="public" endPc="268436250" name="onUpdate" parent="ShiChenView" startPc="268435764">
+        <functionEntry accessMode="public" endPc="268436401" name="onUpdate" parent="ShiChenView" startPc="268435764">
             <param id="dc"/>
             <documentation/>
         </functionEntry>
-        <functionEntry accessMode="private" endPc="268436408" name="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;" parent="ShiChenView" startPc="268436251">
+        <functionEntry accessMode="private" endPc="268436643" name="&lt;globals/ShiChenView/&lt;&gt;formatClockTime&gt;" parent="ShiChenView" startPc="268436402">
+            <param id="hour"/>
+            <param id="minute"/>
+            <param id="language"/>
+            <param id="use12Hour"/>
             <documentation/>
         </functionEntry>
-        <functionEntry accessMode="public" endPc="268436446" name="initialize" parent="Background" startPc="268436409">
+        <functionEntry accessMode="private" endPc="268436865" name="&lt;globals/ShiChenView/&lt;&gt;getLetterColor&gt;" parent="ShiChenView" startPc="268436644">
+            <param id="propertyKey"/>
             <documentation/>
         </functionEntry>
-        <functionEntry accessMode="public" endPc="268436470" name="draw" parent="Background" startPc="268436447">
+        <functionEntry accessMode="public" endPc="268436903" name="initialize" parent="Background" startPc="268436866">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436927" name="draw" parent="Background" startPc="268436904">
             <param id="dc"/>
             <documentation/>
         </functionEntry>
@@ -238,24 +309,24 @@
         <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
             <documentation/>
         </functionEntry>
-        <functionEntry accessMode="public" endPc="268436473" name="onStart" parent="ShiChenApp" startPc="268436471">
+        <functionEntry accessMode="public" endPc="268436930" name="onStart" parent="ShiChenApp" startPc="268436928">
             <param id="state"/>
             <documentation/>
         </functionEntry>
-        <functionEntry accessMode="public" endPc="268436487" name="onSettingsChanged" parent="ShiChenApp" startPc="268436474">
+        <functionEntry accessMode="public" endPc="268436944" name="onSettingsChanged" parent="ShiChenApp" startPc="268436931">
             <documentation/>
         </functionEntry>
-        <functionEntry accessMode="public" endPc="268436515" name="getInitialView" parent="ShiChenApp" startPc="268436488">
+        <functionEntry accessMode="public" endPc="268436972" name="getInitialView" parent="ShiChenApp" startPc="268436945">
             <documentation/>
         </functionEntry>
-        <functionEntry accessMode="public" endPc="268436530" name="initialize" parent="ShiChenApp" startPc="268436516">
+        <functionEntry accessMode="public" endPc="268436987" name="initialize" parent="ShiChenApp" startPc="268436973">
             <documentation/>
         </functionEntry>
-        <functionEntry accessMode="public" endPc="268436533" name="onStop" parent="ShiChenApp" startPc="268436531">
+        <functionEntry accessMode="public" endPc="268436990" name="onStop" parent="ShiChenApp" startPc="268436988">
             <param id="state"/>
             <documentation/>
         </functionEntry>
-        <functionEntry accessMode="public" endPc="268436578" name="WatchFace" parent="Layouts" startPc="268436534">
+        <functionEntry accessMode="public" endPc="268437035" name="WatchFace" parent="Layouts" startPc="268436991">
             <param id="dc"/>
             <documentation/>
         </functionEntry>

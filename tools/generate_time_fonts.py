@@ -1,22 +1,18 @@
-"""Generate the watch face's Connect IQ bitmap fonts from TrueType or Hershey."""
+"""Generate the watch face's Connect IQ bitmap fonts from a local TrueType or OpenType font."""
 
 import argparse
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageFont
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-SOURCE_FONT = PROJECT / "resources" / "fonts" / "HanyiSentySuciTablet.ttf"
 CHARACTERS = sorted(set("子丑寅卯辰巳午未申酉戌亥初正刻壹贰叁"))
-DATE_TIME_CHARACTERS = sorted(set("零一二三四五六七八九十月日点时"))
+DATE_TIME_CHARACTERS = sorted(set("零一二三四五六七八九十月日点时點時分凌晨上午下午晚上"))
 SCREEN_SIZES = (240, 360, 416)
 DEFAULT_SCREEN_SIZE = 360
 CELL_FRACTION = 0.24
-FONT_TO_CELL_RATIO = 1  # Glyph size relative to the cell height.
-TRUETYPE_TRACKING_FRACTION = -0.1  # Reduce the advance by 10% of the cell size.
-STROKE_FRACTION = 0.06  # Stroke width relative to the glyph size.
-HERSHEY_EM_WIDTH = 50
+DISPLAY_ADVANCE_RATIO = 1.02  # Leave a gap between the widest characters.
 SUPERSAMPLE = 4
 ATLAS_COLUMNS = 6
 RESOURCE_XML = """<resources>
@@ -24,55 +20,6 @@ RESOURCE_XML = """<resources>
     <font id="ShiChenDateTime" filename="shichen-date-time.fnt" antialias="true" />
 </resources>
 """
-
-
-def load_strokes(path: Path) -> dict[str, list[list[tuple[int, int]]]]:
-    required = {ord(character): character for character in CHARACTERS}
-    glyphs = {}
-    with path.open(encoding="ascii") as font:
-        for line in font:
-            codepoint = int(line[:5])
-            if codepoint not in required:
-                continue
-
-            # The pair count includes the bearings. A space followed by R lifts the pen.
-            count = int(line[5:8])
-            data = line[8:].rstrip("\r\n")
-            if len(data) != count * 2:
-                raise ValueError(f"Invalid Hershey record length for U+{codepoint:04X}")
-            strokes = [[]]
-            for x, y in zip(data[2::2], data[3::2]):
-                if (x, y) == (" ", "R"):
-                    strokes.append([])
-                else:
-                    strokes[-1].append((ord(x) - ord("R"), ord(y) - ord("R")))
-            strokes = [stroke for stroke in strokes if stroke]
-            if not strokes:
-                raise ValueError(f"No Hershey strokes for U+{codepoint:04X}")
-            glyphs[required[codepoint]] = strokes
-
-    missing = sorted(set(CHARACTERS) - glyphs.keys())
-    if missing:
-        raise ValueError(f"{path} is missing glyphs: {''.join(missing)}")
-    return glyphs
-
-
-def rasterize_strokes(strokes: list[list[tuple[int, int]]], cell_size: int, font_size: int) -> Image.Image:
-    canvas_size = cell_size * SUPERSAMPLE
-    scale = font_size * SUPERSAMPLE / HERSHEY_EM_WIDTH
-    center = (canvas_size - 1) / 2
-    stroke_width = max(1, round(font_size * SUPERSAMPLE * STROKE_FRACTION))
-    radius = (stroke_width - 1) / 2
-    mask = Image.new("L", (canvas_size, canvas_size))
-    draw = ImageDraw.Draw(mask)
-    for stroke in strokes:
-        points = [(round(center + x * scale), round(center + y * scale)) for x, y in stroke]
-        if len(points) > 1:
-            draw.line(points, fill=255, width=stroke_width)
-        for x, y in points:
-            draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=255)
-    mask = mask.resize((cell_size, cell_size), Image.Resampling.BOX)
-    return mask.crop(mask.getbbox())
 
 
 def rasterize_truetype(
@@ -104,16 +51,9 @@ def rasterize_truetype(
 
 def generate_font(path: Path, screen_size: int) -> None:
     cell_size = round(screen_size * CELL_FRACTION)
-    font_size = round(cell_size * FONT_TO_CELL_RATIO)
-    if path.suffix.lower() == ".ttf":
-        glyphs = rasterize_truetype(path, font_size, CHARACTERS)
-        advance = round(cell_size * (1 + TRUETYPE_TRACKING_FRACTION))
-    else:
-        glyphs = {
-            character: rasterize_strokes(strokes, cell_size, font_size)
-            for character, strokes in load_strokes(path).items()
-        }
-        advance = cell_size
+    font_size = cell_size - 1
+    glyphs = rasterize_truetype(path, font_size, CHARACTERS)
+    advance = round(cell_size * DISPLAY_ADVANCE_RATIO)
     write_bitmap_font(glyphs, screen_size, "shichen-time", "ShiChen Time", cell_size, font_size, advance)
 
 
@@ -171,14 +111,14 @@ def main() -> None:
         description=__doc__,
         epilog="Requires Pillow.",
     )
-    fonts = parser.add_mutually_exclusive_group()
+    fonts = parser.add_mutually_exclusive_group(required=True)
     fonts.add_argument(
-        "--font", type=Path, default=SOURCE_FONT,
-        help=f"path to a TrueType (.ttf) or Hershey font file (default: {SOURCE_FONT.name})",
+        "--font", type=Path,
+        help="generate only the main time bitmap font from a local .ttf or .otf file",
     )
     fonts.add_argument(
         "--date-time-font", type=Path,
-        help="generate the date and time font from NotoSansCJKsc-Regular.otf",
+        help="generate only the date and time bitmap font from a local .ttf or .otf file",
     )
     parser.add_argument(
         "screen_sizes", metavar="pixels", type=int, nargs="*",
